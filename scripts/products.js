@@ -264,7 +264,7 @@ const products = [
         name: "Tallarines Verdes con Milanesa",
         category: "peruvian-classics",
         price: 22.00,
-        description: "Peruvian pesto pasta served with crispy breaded steak.",
+        description: "Peruvian pesto pasta served with crispy breaded chicken.",
         image: "./images/menu/tallarines-verdes-milanesa.jpg",
         available: true
     },
@@ -327,7 +327,7 @@ const products = [
         name: "Milanesa",
         category: "peruvian-classics",
         price: 18.75,
-        description: "Breaded crispy steak served with fries and rice.",
+        description: "Breaded crispy chicken served with fries and rice.",
         image: "./images/menu/milanesa.jpg",
         available: true
     },
@@ -574,7 +574,7 @@ const products = [
         description: "Large bottle of popular Peruvian golden soda.",
         image: "./images/menu/gaseosa-inka-1l.jpg",
         available: true
-    }, 
+    },
     {
         id: 108,
         name: "Jarritos",
@@ -788,8 +788,6 @@ function renderProducts(category = 'all', isInitialLoad = false) {
         const productElement = document.createElement('div');
         productElement.className = 'menu-item';
         productElement.setAttribute('role', 'listitem');
-        productElement.setAttribute('aria-label',
-            `${product.name}, $${product.price.toFixed(2)}${!product.available ? ', sold out' : ''}`);
 
         productElement.innerHTML = `
             <div class="item-image">
@@ -853,7 +851,7 @@ function announceToScreenReader(message) {
 function setupFilters() {
     const filterButtons = document.querySelectorAll('.filter-btn');
     filterButtons.forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             filterButtons.forEach(btn => {
                 btn.classList.remove('active');
                 btn.setAttribute('aria-pressed', 'false');
@@ -867,7 +865,7 @@ function setupFilters() {
 
 function setupProductEvents() {
     // Evento delegado para controles de cantidad
-    document.addEventListener('click', function(e) {
+    document.addEventListener('click', function (e) {
         // Control de cantidad
         const quantityBtn = e.target.closest('.quantity-btn');
         if (quantityBtn) {
@@ -888,29 +886,29 @@ function setupProductEvents() {
             }
             return; // Salir para no procesar el clic como add-to-cart
         }
-        
+
         // Evento para añadir al carrito
         const addToCartBtn = e.target.closest('.add-to-cart');
         if (addToCartBtn) {
             const productId = parseInt(addToCartBtn.dataset.id);
             const product = window.restaurantProducts.find(p => p.id === productId);
-            
+
             if (product) {
                 const quantityInput = addToCartBtn.closest('.item-actions').querySelector('.quantity-input');
                 const quantity = parseInt(quantityInput.value) || 1;
-                
+
                 // Disparar evento personalizado con la cantidad correcta
                 const event = new CustomEvent('productAddedToCart', {
                     detail: { product, quantity }
                 });
                 document.dispatchEvent(event);
-                
+
                 // Mostrar feedback visual
                 const notification = document.createElement('div');
                 notification.className = 'add-to-cart-feedback';
                 notification.textContent = `+${quantity}`;
                 addToCartBtn.appendChild(notification);
-                
+
                 setTimeout(() => {
                     notification.remove();
                 }, 1000);
@@ -920,7 +918,7 @@ function setupProductEvents() {
 }
 
 function initProducts() {
-    renderProducts('all', true); 
+    renderProducts('all', true);
     const filterButtons = document.querySelectorAll('.filter-btn');
     filterButtons.forEach(btn => {
         if (btn.dataset.category === 'all') {
@@ -929,7 +927,7 @@ function initProducts() {
             btn.classList.remove('active');
         }
     });
-    
+
     setupFilters();
     setupProductEvents();
 }

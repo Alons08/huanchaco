@@ -449,9 +449,14 @@ function showReservationModal() {
     cartElements.reservationOverlay.classList.add('active');
     document.body.style.overflow = 'hidden';
 
-    // Mover foco al primer campo del formulario
-    const firstFocusable = getFirstFocusable(cartElements.reservationModal);
-    if (firstFocusable) firstFocusable.focus();
+    // Mover foco al TÍTULO del modal para que el lector anuncie el nombre del diálogo
+    const reservationTitle = document.getElementById('reservation-modal-title');
+    if (reservationTitle) {
+        reservationTitle.focus({ preventScroll: true });
+    } else {
+        const firstFocusable = getFirstFocusable(cartElements.reservationModal);
+        if (firstFocusable) firstFocusable.focus();
+    }
 
     // Activar focus trap
     cartElements.reservationModal.addEventListener('keydown', focusTrapReservation);
@@ -586,13 +591,10 @@ function showNotification(message, type = 'success') {
         }
     }
 
-    // Burbuja visual que aparece en pantalla
+    // Burbuja visual que aparece en pantalla (oculta para lectores para evitar doble anuncio)
     const notification = document.createElement('div');
     notification.className = `notification ${type} show`;
-    // role="alert" para error (urgente), role="status" para el resto (amigable)
-    notification.setAttribute('role', type === 'error' ? 'alert' : 'status');
-    notification.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
-    notification.setAttribute('aria-atomic', 'true');
+    notification.setAttribute('aria-hidden', 'true');
     notification.innerHTML = `
         <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'times' : 'info'}" aria-hidden="true"></i>
         <span>${message}</span>
@@ -664,13 +666,11 @@ function goToCheckout() {
     cartElements.step1.classList.remove('active');
     cartElements.step2.classList.add('active');
 
-    // Mover foco al título del formulario y anunciarlo
+    // Mover foco al título del formulario para que el lector lo anuncie una vez
     const orderTitle = document.getElementById('order-form-title');
     if (orderTitle) {
-        orderTitle.setAttribute('tabindex', '-1');
-        orderTitle.focus();
+        orderTitle.focus({ preventScroll: true });
     }
-    announceToScreenReader('Order Information form. Please fill in your details.');
 }
 
 // Volver al carrito desde el formulario
@@ -678,13 +678,11 @@ function backToCart() {
     cartElements.step2.classList.remove('active');
     cartElements.step1.classList.add('active');
 
-    // Mover foco al título del carrito y anunciarlo
+    // Mover foco al título del carrito para que el lector lo anuncie una vez
     const cartTitle = document.getElementById('cart-modal-title');
     if (cartTitle) {
-        cartTitle.setAttribute('tabindex', '-1');
-        cartTitle.focus();
+        cartTitle.focus({ preventScroll: true });
     }
-    announceToScreenReader('Back to your order. Review your items.');
 }
 
 // Actualizar vista del carrito
@@ -723,11 +721,15 @@ function updateCart() {
             <div class="cart-item-actions">
                 <div class="quantity-control" role="group" aria-label="Quantity for ${item.product.name}">
                     <button class="quantity-btn minus" data-id="${item.product.id}"
-                            aria-label="Decrease quantity of ${item.product.name}">-</button>
+                            aria-label="Decrease quantity of ${item.product.name}">
+                        <span aria-hidden="true">-</span>
+                    </button>
                     <input type="number" class="quantity-input" value="${item.quantity}" min="1" data-id="${item.product.id}"
                            aria-label="Quantity of ${item.product.name}">
                     <button class="quantity-btn plus" data-id="${item.product.id}"
-                            aria-label="Increase quantity of ${item.product.name}">+</button>
+                            aria-label="Increase quantity of ${item.product.name}">
+                        <span aria-hidden="true">+</span>
+                    </button>
                 </div>
                 <button class="remove-item" data-id="${item.product.id}"
                         aria-label="Remove ${item.product.name} from cart">
@@ -798,12 +800,16 @@ function updateCartItem(id, quantity) {
     if (item) {
         item.quantity = quantity;
         updateCart();
+        announceToScreenReader(`Quantity for ${item.product.name}: ${quantity}`);
     }
 }
 
 function removeFromCart(id) {
+    const item = cart.find(item => item.product.id === id);
+    const name = item ? item.product.name : 'Item';
     cart = cart.filter(item => item.product.id !== id);
     updateCart();
+    announceToScreenReader(`Removed ${name} from cart`);
 }
 
 // Validar formulario

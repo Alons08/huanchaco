@@ -33,9 +33,9 @@
     <main id="main-content">
 
     <!-- Hero Section -->
-    <section class="hero" id="home" tabindex="-1" aria-label="Welcome to Huanchaco Peruvian Food">
+    <section class="hero" id="home" tabindex="-1" aria-labelledby="hero-title">
         <div class="hero-content">
-            <h1 class="hero-title">HUANCHACO PERUVIAN FOOD</h1>
+            <h1 class="hero-title" id="hero-title">HUANCHACO PERUVIAN FOOD</h1>
             <p class="hero-subtitle">Discover the true taste of Peru in every bite</p>
             <div class="hero-buttons" role="group" aria-label="Main actions">
                 <a href="#menu" class="btn btn-primary">See Our Menu</a>
@@ -82,7 +82,7 @@
             </div>
 
             <!-- Status region for filter results -->
-            <p id="filter-status" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+            <p id="filter-status" class="sr-only"></p>
             
             <div class="menu-items" id="menu-items" role="list" aria-label="Menu items">
                 <!-- Products will be loaded dynamically from JS -->
@@ -155,7 +155,7 @@
                 <h3 id="cart-modal-title" tabindex="-1">Your Order</h3>
                 <button class="close-cart" id="close-cart" aria-label="Dismiss cart">×</button>
             </div>
-            <div class="cart-items" id="cart-items" aria-live="polite" aria-label="Items in your cart">
+            <div class="cart-items" id="cart-items" aria-label="Items in your cart">
                 <!-- Cart items will be added here dynamically -->
             </div>
             <div class="cart-footer">
@@ -176,7 +176,7 @@
                 <button class="back-to-cart" id="back-to-cart" aria-label="Back to cart, step 1 of 2">
                     <i class="fas fa-arrow-left" aria-hidden="true"></i>
                 </button>
-                <h3 id="order-form-title">Order Information</h3>
+                <h3 id="order-form-title" tabindex="-1">Order Information</h3>
                 <button class="close-cart" id="close-cart-2" aria-label="Close order form">&times;</button>
             </div>
             <div class="customer-info">
@@ -199,7 +199,7 @@
                     </div>
                     <div class="form-group">
                         <label>Payment Type</label>
-                        <div class="pay-at-restaurant-info" role="note" aria-label="Payment: Pay at restaurant">
+                        <div class="pay-at-restaurant-info" role="note">
                             <span>Pay at restaurant</span>
                         </div>
                     </div>
@@ -214,7 +214,7 @@
                         </select>
                         <span id="order-type-error" class="sr-only" role="alert"></span>
                     </div>
-                    <div class="delivery-fields" id="pickup-fields" aria-live="polite">
+                    <div class="delivery-fields" id="pickup-fields">
                         <div class="form-group">
                             <label for="pickup-time">Estimated Pick Up Time *</label>
                             <select id="pickup-time" name="pickup-time"
@@ -228,7 +228,7 @@
                             <span id="pickup-time-error" class="sr-only" role="alert"></span>
                         </div>
                     </div>
-                    <div class="delivery-fields" id="dinein-fields" aria-live="polite">
+                    <div class="delivery-fields" id="dinein-fields">
                         <div class="form-group">
                             <label for="dinein-area">Eat In Area *</label>
                             <select id="dinein-area" name="dinein-area"
@@ -273,8 +273,8 @@
          aria-hidden="true">
         <div class="cart-step" id="reservation-step">
             <div class="cart-header">
-                <h3 id="reservation-modal-title">Make a Reservation</h3>
-                <button class="close-cart" id="close-reservation" aria-label="Close reservation form">&times;</button>
+                <h3 id="reservation-modal-title" tabindex="-1">Make a Reservation</h3>
+                <button class="close-cart" id="close-reservation" aria-label="Dismiss reservation form">&times;</button>
             </div>
             <div class="customer-info">
                 <form id="reservation-form" novalidate>
