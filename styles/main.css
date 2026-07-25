@@ -54,7 +54,10 @@
     border-radius: 3px;
 }
 
-section[tabindex="-1"]:focus {
+section[tabindex="-1"]:focus,
+h1[tabindex="-1"]:focus,
+h2[tabindex="-1"]:focus,
+h3[tabindex="-1"]:focus {
     outline: none;
 }
 

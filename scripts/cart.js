@@ -625,9 +625,14 @@ function showCart(e) {
     cartElements.step1.classList.add('active');
     cartElements.step2.classList.remove('active');
 
-    // Mover foco al primer elemento del modal
-    const firstFocusable = getFirstFocusable(cartElements.modal);
-    if (firstFocusable) firstFocusable.focus();
+    // Mover foco al TÍTULO del modal para que el lector anuncie el nombre del diálogo
+    const cartTitle = document.getElementById('cart-modal-title');
+    if (cartTitle) {
+        cartTitle.focus({ preventScroll: true });
+    } else {
+        const firstFocusable = getFirstFocusable(cartElements.modal);
+        if (firstFocusable) firstFocusable.focus();
+    }
 
     // Activar focus trap
     cartElements.modal.addEventListener('keydown', focusTrapCart);
