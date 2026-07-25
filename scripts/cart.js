@@ -471,9 +471,6 @@ function hideReservationModal() {
     // Quitar focus trap
     cartElements.reservationModal.removeEventListener('keydown', focusTrapReservation);
 
-    // Anunciar al lector de pantalla que la reserva se cerró
-    announceToScreenReader('Reservation form closed');
-
     // Devolver foco al botón que abrió el modal
     if (_reservationOpenedFrom) {
         _reservationOpenedFrom.focus();
@@ -644,9 +641,6 @@ function hideCart() {
 
     // Quitar focus trap
     cartElements.modal.removeEventListener('keydown', focusTrapCart);
-
-    // Anunciar al lector de pantalla que el carrito se cerró
-    announceToScreenReader('Cart closed');
 
     // Devolver foco al botón que abrió el modal
     if (_cartOpenedFrom) {
