@@ -273,9 +273,10 @@ const products = [
         name: "Tallarines Saltados",
         category: "peruvian-classics",
         price: 26.04,
-        description: "Peruvian-style stir-fried noodles with beef or chicken.",
+        description: "Peruvian-style stir-fried noodles. Choice of chicken, steak, or seafood.",
         image: "./images/menu/tallarin-saltado.jpg",
-        available: true
+        available: true,
+        options: ["Chicken", "Steak", "Seafood"]
     },
     {
         id: 77,
@@ -363,9 +364,10 @@ const products = [
         name: "Arroz Chaufa",
         category: "peruvian-classics",
         price: 26.04,
-        description: "Peruvian fried rice. Choice of chicken, beef, or seafood.",
+        description: "Peruvian fried rice. Choice of chicken, steak, or seafood.",
         image: "./images/menu/chaufa-pollo.jpg",
-        available: true
+        available: true,
+        options: ["Chicken", "Steak", "Seafood"]
     },
 
     // --- TRADITIONAL SPECIALS ---
@@ -896,6 +898,12 @@ function setupProductEvents() {
             if (product) {
                 const quantityInput = addToCartBtn.closest('.item-actions').querySelector('.quantity-input');
                 const quantity = parseInt(quantityInput.value) || 1;
+
+                // Si el producto tiene opciones (ej. Chicken, Steak, Seafood), mostrar modal de opciones
+                if (product.options && Array.isArray(product.options) && typeof window.showOptionModal === 'function') {
+                    window.showOptionModal(product, quantity);
+                    return;
+                }
 
                 // Disparar evento personalizado con la cantidad correcta
                 const event = new CustomEvent('productAddedToCart', {

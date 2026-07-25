@@ -1363,6 +1363,28 @@ body {
     font-size: 1.1rem;
 }
 
+/* Product Option Preview Modal */
+.product-option-preview {
+    background-color: rgba(243, 156, 18, 0.08);
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.product-option-preview h4 {
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+    color: var(--black);
+}
+
+.product-option-preview p.price {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
 /* Animaciones */
 @keyframes fadeIn {
     from {

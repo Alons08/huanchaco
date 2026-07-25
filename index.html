@@ -341,6 +341,54 @@
         </div>
     </div>
 
+    <!-- Product Options Modal -->
+    <div class="cart-overlay option-overlay" id="option-overlay" aria-hidden="true"></div>
+    <div class="cart-container option-container" id="option-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="option-modal-title"
+         aria-hidden="true">
+        <div class="cart-step active" id="option-step">
+            <div class="cart-header">
+                <h3 id="option-modal-title" tabindex="-1">Choose Option</h3>
+                <button type="button" class="close-cart" id="close-option" aria-label="Dismiss options form">&times;</button>
+            </div>
+            <div class="customer-info">
+                <form id="option-form" novalidate>
+                    <div class="product-option-preview">
+                        <h4 id="option-product-name">Product Name</h4>
+                        <p class="price" id="option-product-price">$ 0.00</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="protein-option">Select Option *</label>
+                        <select id="protein-option" name="protein-option" required
+                                aria-required="true"
+                                aria-describedby="protein-option-error">
+                            <option value="">Select an option</option>
+                        </select>
+                        <span id="protein-option-error" class="sr-only" role="alert"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="option-quantity-input">Quantity *</label>
+                        <div class="quantity-control" role="group" aria-label="Select quantity">
+                            <button type="button" class="quantity-btn minus" id="option-minus" aria-label="Decrease quantity">
+                                <span aria-hidden="true">-</span>
+                            </button>
+                            <input type="number" id="option-quantity-input" class="quantity-input" value="1" min="1" aria-label="Quantity">
+                            <button type="button" class="quantity-btn plus" id="option-plus" aria-label="Increase quantity">
+                                <span aria-hidden="true">+</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-cancel" id="cancel-option" aria-label="Cancel and close options">Cancel</button>
+                <button type="button" class="btn btn-primary" id="submit-option" aria-label="Add product to cart">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
     <script src="./scripts/products.js"></script>
     <script src="./scripts/cart.js"></script>
     <script src="./scripts/main.js"></script>

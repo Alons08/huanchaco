@@ -30,7 +30,9 @@ function saveCartWithTimestamp() {
         localStorage.setItem('cartTimestamp', new Date().getTime().toString());
         startCartExpirationTimer(20 * 60 * 1000); // 20 minutos
     } else {
-        clearCart(); // Limpiar completamente si el carrito está vacío
+        localStorage.removeItem('cart');
+        localStorage.removeItem('cartTimestamp');
+        if (cartExpirationTimer) clearTimeout(cartExpirationTimer);
     }
 }
 
@@ -45,8 +47,8 @@ function clearCart() {
     cart = [];
     localStorage.removeItem('cart');
     localStorage.removeItem('cartTimestamp');
+    if (cartExpirationTimer) clearTimeout(cartExpirationTimer);
     updateCart();
-    updateCartCount();
 }
 
 // Actualizar contador del carrito
@@ -100,7 +102,20 @@ const cartElements = {
     orderNotes: document.getElementById('order-notes'),
     step1: document.getElementById('cart-step-1'),
     step2: document.getElementById('cart-step-2'),
-    reservationStep: document.getElementById('reservation-step')
+    reservationStep: document.getElementById('reservation-step'),
+    optionModal: document.getElementById('option-modal'),
+    optionOverlay: document.getElementById('option-overlay'),
+    optionTitle: document.getElementById('option-modal-title'),
+    optionClose: document.getElementById('close-option'),
+    optionCancel: document.getElementById('cancel-option'),
+    optionSubmit: document.getElementById('submit-option'),
+    optionForm: document.getElementById('option-form'),
+    optionName: document.getElementById('option-product-name'),
+    optionPrice: document.getElementById('option-product-price'),
+    optionSelect: document.getElementById('protein-option'),
+    optionQuantityInput: document.getElementById('option-quantity-input'),
+    optionMinusBtn: document.getElementById('option-minus'),
+    optionPlusBtn: document.getElementById('option-plus')
 };
 
 // Inicializar carrito
@@ -130,13 +145,17 @@ function initCart() {
         if (e.key === 'Escape') {
             const cartModal = cartElements.modal;
             const reservModal = cartElements.reservationModal;
+            const optModal = cartElements.optionModal;
             if (cartModal && cartModal.classList.contains('active')) {
                 hideCart();
             } else if (reservModal && reservModal.classList.contains('active')) {
                 hideReservationModal();
+            } else if (optModal && optModal.classList.contains('active')) {
+                hideOptionModal();
             }
         }
     });
+    setupOptionModalEvents();
 }
 
 function hideAllDynamicFields() {
@@ -570,6 +589,152 @@ function submitReservation() {
     if (cartElements.reservationForm) cartElements.reservationForm.reset();
 }
 
+// =====================================================
+// MODAL DE OPCIONES DE PRODUCTO (Protein Selection)
+// =====================================================
+let _currentOptionProduct = null;
+let _optionOpenedFrom = null;
+
+function setupOptionModalEvents() {
+    if (cartElements.optionClose) cartElements.optionClose.addEventListener('click', hideOptionModal);
+    if (cartElements.optionOverlay) cartElements.optionOverlay.addEventListener('click', hideOptionModal);
+    if (cartElements.optionCancel) cartElements.optionCancel.addEventListener('click', hideOptionModal);
+    if (cartElements.optionSubmit) cartElements.optionSubmit.addEventListener('click', submitOptionProduct);
+
+    if (cartElements.optionMinusBtn) {
+        cartElements.optionMinusBtn.addEventListener('click', function() {
+            if (!cartElements.optionQuantityInput) return;
+            let val = parseInt(cartElements.optionQuantityInput.value) || 1;
+            val = Math.max(1, val - 1);
+            cartElements.optionQuantityInput.value = val;
+            announceToScreenReader(`Quantity: ${val}`);
+        });
+    }
+
+    if (cartElements.optionPlusBtn) {
+        cartElements.optionPlusBtn.addEventListener('click', function() {
+            if (!cartElements.optionQuantityInput) return;
+            let val = parseInt(cartElements.optionQuantityInput.value) || 1;
+            val = val + 1;
+            cartElements.optionQuantityInput.value = val;
+            announceToScreenReader(`Quantity: ${val}`);
+        });
+    }
+}
+
+function showOptionModal(product, initialQuantity = 1) {
+    if (!cartElements.optionModal || !cartElements.optionOverlay) return;
+    _currentOptionProduct = product;
+    _optionOpenedFrom = document.activeElement;
+
+    // Limpiar validaciones previas
+    document.querySelectorAll('.form-group').forEach(group => {
+        group.classList.remove('invalid');
+        const errorMsg = group.querySelector('.error-message');
+        if (errorMsg) errorMsg.remove();
+        const ariaError = group.querySelector('[role="alert"]');
+        if (ariaError) ariaError.textContent = '';
+    });
+
+    if (cartElements.optionName) cartElements.optionName.textContent = product.name;
+    if (cartElements.optionPrice) cartElements.optionPrice.textContent = `$ ${product.price.toFixed(2)}`;
+    if (cartElements.optionQuantityInput) cartElements.optionQuantityInput.value = initialQuantity;
+
+    // Poblar dropdown de opciones
+    if (cartElements.optionSelect) {
+        cartElements.optionSelect.innerHTML = '<option value="">Select an option</option>';
+        if (product.options && Array.isArray(product.options)) {
+            product.options.forEach(opt => {
+                const option = document.createElement('option');
+                option.value = opt;
+                option.textContent = opt;
+                cartElements.optionSelect.appendChild(option);
+            });
+        }
+    }
+
+    const optionStep = document.getElementById('option-step');
+    if (optionStep) optionStep.classList.add('active');
+
+    cartElements.optionModal.classList.add('active');
+    cartElements.optionModal.setAttribute('aria-hidden', 'false');
+    cartElements.optionOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    // Mover foco al título del modal
+    if (cartElements.optionTitle) {
+        cartElements.optionTitle.focus({ preventScroll: true });
+    }
+
+    // Activar focus trap
+    cartElements.optionModal.addEventListener('keydown', focusTrapOption);
+}
+
+function hideOptionModal() {
+    if (!cartElements.optionModal || !cartElements.optionOverlay) return;
+    cartElements.optionModal.classList.remove('active');
+    cartElements.optionModal.setAttribute('aria-hidden', 'true');
+    cartElements.optionOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+
+    cartElements.optionModal.removeEventListener('keydown', focusTrapOption);
+
+    if (_optionOpenedFrom) {
+        _optionOpenedFrom.focus();
+        _optionOpenedFrom = null;
+    }
+}
+
+function submitOptionProduct() {
+    if (!_currentOptionProduct) return;
+    const selectedOption = cartElements.optionSelect ? cartElements.optionSelect.value : '';
+
+    if (!selectedOption) {
+        if (cartElements.optionSelect) {
+            markFieldInvalid(cartElements.optionSelect, 'Please select an option');
+        }
+        return;
+    }
+
+    const quantity = cartElements.optionQuantityInput ? (parseInt(cartElements.optionQuantityInput.value) || 1) : 1;
+
+    // Crear producto personalizado con la opción elegida
+    const customizedProduct = {
+        ..._currentOptionProduct,
+        name: `${_currentOptionProduct.name} (${selectedOption})`
+    };
+
+    hideOptionModal();
+
+    const event = new CustomEvent('productAddedToCart', {
+        detail: { product: customizedProduct, quantity }
+    });
+    document.dispatchEvent(event);
+}
+
+function focusTrapOption(e) {
+    if (e.key !== 'Tab') return;
+    const focusable = getFocusableElements(cartElements.optionModal);
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (e.shiftKey) {
+        if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        }
+    } else {
+        if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    }
+}
+
+// Hacer showOptionModal accesible globalmente
+window.showOptionModal = showOptionModal;
+
 
 // Mostrar notificación - totalmente accesible para lectores de pantalla
 function showNotification(message, type = 'success') {
@@ -720,18 +885,18 @@ function updateCart() {
             </div>
             <div class="cart-item-actions">
                 <div class="quantity-control" role="group" aria-label="Quantity for ${item.product.name}">
-                    <button class="quantity-btn minus" data-id="${item.product.id}"
+                    <button class="quantity-btn minus" data-name="${item.product.name}"
                             aria-label="Decrease quantity of ${item.product.name}">
                         <span aria-hidden="true">-</span>
                     </button>
-                    <input type="number" class="quantity-input" value="${item.quantity}" min="1" data-id="${item.product.id}"
+                    <input type="number" class="quantity-input" value="${item.quantity}" min="1" data-name="${item.product.name}"
                            aria-label="Quantity of ${item.product.name}">
-                    <button class="quantity-btn plus" data-id="${item.product.id}"
+                    <button class="quantity-btn plus" data-name="${item.product.name}"
                             aria-label="Increase quantity of ${item.product.name}">
                         <span aria-hidden="true">+</span>
                     </button>
                 </div>
-                <button class="remove-item" data-id="${item.product.id}"
+                <button class="remove-item" data-name="${item.product.name}"
                         aria-label="Remove ${item.product.name} from cart">
                     <i class="fas fa-trash" aria-hidden="true"></i>
                 </button>
@@ -750,53 +915,53 @@ function updateCart() {
 function setupCartItemEvents() {
     document.querySelectorAll('.cart-item .quantity-btn').forEach(btn => {
         btn.addEventListener('click', function() {
-            const id = parseInt(this.dataset.id);
+            const name = this.dataset.name;
             const input = this.parentElement.querySelector('.quantity-input');
             let quantity = parseInt(input.value);
-            
+
             if (this.classList.contains('minus')) {
                 quantity = Math.max(1, quantity - 1);
             } else {
                 quantity++;
             }
-            
+
             input.value = quantity;
-            updateCartItem(id, quantity);
+            updateCartItem(name, quantity);
         });
     });
-    
+
     document.querySelectorAll('.cart-item .quantity-input').forEach(input => {
         input.addEventListener('change', function() {
-            const id = parseInt(this.dataset.id);
+            const name = this.dataset.name;
             const newQuantity = Math.max(1, parseInt(this.value) || 1);
             this.value = newQuantity; // Asegurar que el valor sea válido
-            updateCartItem(id, newQuantity);
+            updateCartItem(name, newQuantity);
         });
     });
-    
+
     document.querySelectorAll('.remove-item').forEach(btn => {
         btn.addEventListener('click', function() {
-            removeFromCart(parseInt(this.dataset.id));
+            removeFromCart(this.dataset.name);
         });
     });
 }
 
 // Funciones del carrito
 function addToCart(product, quantity = 1) {
-    const existingItem = cart.find(item => item.product.id === product.id);
-    
+    const existingItem = cart.find(item => item.product.name === product.name);
+
     if (existingItem) {
         existingItem.quantity += quantity;
     } else {
         cart.push({ product, quantity });
     }
-    
+
     updateCart();
     showNotification(`${product.name} added to cart (${quantity})`, 'success');
 }
 
-function updateCartItem(id, quantity) {
-    const item = cart.find(item => item.product.id === id);
+function updateCartItem(name, quantity) {
+    const item = cart.find(item => item.product.name === name);
     if (item) {
         item.quantity = quantity;
         updateCart();
@@ -804,12 +969,12 @@ function updateCartItem(id, quantity) {
     }
 }
 
-function removeFromCart(id) {
-    const item = cart.find(item => item.product.id === id);
-    const name = item ? item.product.name : 'Item';
-    cart = cart.filter(item => item.product.id !== id);
+function removeFromCart(name) {
+    const item = cart.find(item => item.product.name === name);
+    const itemName = item ? item.product.name : 'Item';
+    cart = cart.filter(item => item.product.name !== name);
     updateCart();
-    announceToScreenReader(`Removed ${name} from cart`);
+    announceToScreenReader(`Removed ${itemName} from cart`);
 }
 
 // Validar formulario
