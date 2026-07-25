@@ -45,7 +45,13 @@ function initNavbar() {
             navbarToggle.classList.toggle('active');
             document.body.classList.toggle('navbar-open');
             
-            if(navbarMenu.classList.contains('active')) {
+            const isOpen = navbarMenu.classList.contains('active');
+
+            // Actualizar ARIA para lectores de pantalla
+            navbarToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            navbarToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+
+            if (isOpen) {
                 document.body.style.overflow = 'hidden';
             } else {
                 document.body.style.overflow = '';
@@ -58,6 +64,8 @@ function initNavbar() {
                 if (window.innerWidth <= 768) {
                     navbarMenu.classList.remove('active');
                     navbarToggle.classList.remove('active');
+                    navbarToggle.setAttribute('aria-expanded', 'false');
+                    navbarToggle.setAttribute('aria-label', 'Open navigation menu');
                     document.body.classList.remove('navbar-open');
                     document.body.style.overflow = '';
                 }
@@ -86,6 +94,27 @@ function initScrollAnimations() {
     }, { threshold: 0.1 });
     
     animateElements.forEach(element => observer.observe(element));
+
+    // Observer para actualizar aria-current="page" en la navegación según la sección visible
+    const sections = document.querySelectorAll('section[id]');
+    const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    if (link.getAttribute('href') === `#${id}`) {
+                        link.setAttribute('aria-current', 'page');
+                        link.classList.add('active');
+                    } else {
+                        link.removeAttribute('aria-current');
+                        link.classList.remove('active');
+                    }
+                });
+            }
+        });
+    }, { threshold: 0.4 });
+
+    sections.forEach(section => navObserver.observe(section));
 }
 
 // Efecto de sombra en navbar al hacer scroll

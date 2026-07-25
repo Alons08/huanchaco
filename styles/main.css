@@ -1,3 +1,77 @@
+/* =====================================================
+   ACCESIBILIDAD - Skip link, Focus y Screen Reader
+   ===================================================== */
+
+/* Skip link: oculto visualmente, aparece al enfocar con teclado */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    background: var(--primary-color, #be9f50);
+    color: #fff;
+    padding: 12px 20px;
+    font-weight: 700;
+    font-size: 1rem;
+    z-index: 9999;
+    text-decoration: none;
+    border-radius: 0 0 8px 0;
+    transition: top 0.2s ease;
+}
+.skip-link:focus {
+    top: 0;
+}
+
+/* Clase utilitaria: solo visible para lectores de pantalla */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Zona de anuncios dinámicos para lectores de pantalla */
+#aria-live-region {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Foco visible fuerte para navegación con teclado */
+*:focus-visible {
+    outline: 3px solid #be9f50;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+/* Foco en botones y enlaces */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #be9f50;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgba(190, 159, 80, 0.25);
+    border-radius: 3px;
+}
+
+/* Foco en inputs y selects */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #be9f50;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(190, 159, 80, 0.2);
+}
+
 /* Estilo sutil para el mensaje de pago en el restaurante */
 .pay-at-restaurant-info {
     background: #f8fafc;

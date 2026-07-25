@@ -762,63 +762,104 @@ const products = [
 // Hacer el array accesible globalmente
 window.restaurantProducts = products;
 
-function renderProducts(category = 'all') {  // Cambiar valor por defecto a 'all'
+function renderProducts(category = 'all', isInitialLoad = false) {
     const menuItemsContainer = document.getElementById('menu-items');
     if (!menuItemsContainer) return;
 
     menuItemsContainer.innerHTML = '';
 
     // Si category es 'all', mostrar todos; si no, filtrar
-    const filteredProducts = category === 'all' 
-        ? products 
+    const filteredProducts = category === 'all'
+        ? products
         : products.filter(product => product.category === category);
 
     if (filteredProducts.length === 0) {
         menuItemsContainer.innerHTML = `
-            <div class="no-products">
-                <i class="fas fa-utensils"></i>
+            <div class="no-products" role="status">
+                <i class="fas fa-utensils" aria-hidden="true"></i>
                 <p>No products available in this category</p>
             </div>
         `;
+        announceToScreenReader('No products available in this category.');
         return;
     }
 
     filteredProducts.forEach(product => {
         const productElement = document.createElement('div');
         productElement.className = 'menu-item';
+        productElement.setAttribute('role', 'listitem');
+        productElement.setAttribute('aria-label',
+            `${product.name}, $${product.price.toFixed(2)}${!product.available ? ', sold out' : ''}`);
+
         productElement.innerHTML = `
             <div class="item-image">
-                <img src="${product.image}" alt="${product.name}" loading="lazy">
-                ${!product.available ? '<span class="sold-out">Agotado</span>' : ''}
+                <img src="${product.image}" alt="${product.name}" loading="lazy" aria-hidden="true">
+                ${!product.available ? `<span class="sold-out" aria-label="Sold out">Agotado</span>` : ''}
             </div>
             <div class="item-info">
                 <h3>${product.name}</h3>
                 <p class="description">${product.description}</p>
-                <span class="price">$ ${product.price.toFixed(2)}</span>
+                <span class="price" aria-label="Price: $${product.price.toFixed(2)}">$ ${product.price.toFixed(2)}</span>
                 ${product.available ? `
                 <div class="item-actions">
-                    <div class="quantity-control">
-                        <button class="quantity-btn minus" data-id="${product.id}">-</button>
-                        <input type="number" class="quantity-input" value="1" min="1" data-id="${product.id}">
-                        <button class="quantity-btn plus" data-id="${product.id}">+</button>
+                    <div class="quantity-control" role="group" aria-label="Quantity for ${product.name}">
+                        <button class="quantity-btn minus" data-id="${product.id}"
+                                aria-label="Decrease quantity of ${product.name}">
+                            <span aria-hidden="true">-</span>
+                        </button>
+                        <input type="number" class="quantity-input" value="1" min="1" data-id="${product.id}"
+                               aria-label="Quantity of ${product.name}">
+                        <button class="quantity-btn plus" data-id="${product.id}"
+                                aria-label="Increase quantity of ${product.name}">
+                            <span aria-hidden="true">+</span>
+                        </button>
                     </div>
-                    <button class="add-to-cart" data-id="${product.id}">
+                    <button class="add-to-cart" data-id="${product.id}"
+                            aria-label="Add ${product.name} to cart">
                         Add to cart
                     </button>
                 </div>
-                ` : ''}
+                ` : `<p class="sr-only">This item is currently unavailable.</p>`}
             </div>
         `;
         menuItemsContainer.appendChild(productElement);
     });
+
+    // Announce results to screen readers (solo si no es la carga inicial)
+    if (!isInitialLoad) {
+        const categoryLabel = category === 'all' ? 'all categories' : category.replace(/-/g, ' ');
+        announceToScreenReader(`Showing ${filteredProducts.length} item${filteredProducts.length !== 1 ? 's' : ''} for ${categoryLabel}.`);
+    }
+
+    // Update filter status for the visible sr-only element too
+    const filterStatus = document.getElementById('filter-status');
+    if (filterStatus) {
+        filterStatus.textContent = `Showing ${filteredProducts.length} item${filteredProducts.length !== 1 ? 's' : ''}.`;
+    }
+}
+
+// Announce a message to screen readers via the live region
+function announceToScreenReader(message) {
+    const liveRegion = document.getElementById('aria-live-region');
+    if (liveRegion) {
+        liveRegion.textContent = '';
+        // Small delay to ensure screen readers pick up the change
+        setTimeout(() => {
+            liveRegion.textContent = message;
+        }, 50);
+    }
 }
 
 function setupFilters() {
     const filterButtons = document.querySelectorAll('.filter-btn');
     filterButtons.forEach(button => {
         button.addEventListener('click', function() {
-            filterButtons.forEach(btn => btn.classList.remove('active'));
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-pressed', 'false');
+            });
             this.classList.add('active');
+            this.setAttribute('aria-pressed', 'true');
             renderProducts(this.dataset.category);
         });
     });
@@ -832,11 +873,18 @@ function setupProductEvents() {
         if (quantityBtn) {
             const input = quantityBtn.parentElement.querySelector('.quantity-input');
             let value = parseInt(input.value);
-            
+            const productId = parseInt(quantityBtn.dataset.id);
+            const product = window.restaurantProducts ? window.restaurantProducts.find(p => p.id === productId) : null;
+            const productName = product ? product.name : 'item';
+
             if (quantityBtn.classList.contains('minus') && value > 1) {
-                input.value = value - 1;
+                value = value - 1;
+                input.value = value;
+                announceToScreenReader(`Quantity for ${productName}: ${value}`);
             } else if (quantityBtn.classList.contains('plus')) {
-                input.value = value + 1;
+                value = value + 1;
+                input.value = value;
+                announceToScreenReader(`Quantity for ${productName}: ${value}`);
             }
             return; // Salir para no procesar el clic como add-to-cart
         }
@@ -872,7 +920,7 @@ function setupProductEvents() {
 }
 
 function initProducts() {
-    renderProducts('all'); 
+    renderProducts('all', true); 
     const filterButtons = document.querySelectorAll('.filter-btn');
     filterButtons.forEach(btn => {
         if (btn.dataset.category === 'all') {

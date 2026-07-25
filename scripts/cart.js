@@ -55,6 +55,11 @@ function updateCartCount() {
     if (cartElements.count) {
         cartElements.count.textContent = itemCount;
     }
+    // Actualizar aria-label del botón flotante para lectores de pantalla
+    if (cartElements.btn) {
+        cartElements.btn.setAttribute('aria-label',
+            `Open cart, ${itemCount} item${itemCount !== 1 ? 's' : ''}`);
+    }
 }
 
 // Elementos del DOM
@@ -118,6 +123,19 @@ function initCart() {
     // Mostrar siempre el paso 1 al abrir el carrito
     cartElements.step1.classList.add('active');
     cartElements.step2.classList.remove('active');
+
+    // Configurar tecla Escape para cerrar modales
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            const cartModal = cartElements.modal;
+            const reservModal = cartElements.reservationModal;
+            if (cartModal && cartModal.classList.contains('active')) {
+                hideCart();
+            } else if (reservModal && reservModal.classList.contains('active')) {
+                hideReservationModal();
+            }
+        }
+    });
 }
 
 function hideAllDynamicFields() {
@@ -153,9 +171,21 @@ function setupOrderTypeToggle() {
             if (orderType === 'takeaway') {
                 cartElements.pickupFields.classList.add('active');
                 cartElements.pickupFields.style.display = 'block';
+                announceToScreenReader('Takeaway selected. Please choose your estimated pick up time.');
+                // Mover foco al primer campo visible
+                setTimeout(() => {
+                    const firstField = cartElements.pickupFields.querySelector('select');
+                    if (firstField) firstField.focus();
+                }, 100);
             } else if (orderType === 'dinein') {
                 cartElements.dineInFields.classList.add('active');
                 cartElements.dineInFields.style.display = 'block';
+                announceToScreenReader('Dine In selected. Please choose your dining area.');
+                // Mover foco al primer campo visible
+                setTimeout(() => {
+                    const firstField = cartElements.dineInFields.querySelector('select');
+                    if (firstField) firstField.focus();
+                }, 100);
             }
         });
     }
@@ -185,6 +215,17 @@ function setupDineInAreaToggle() {
                     cartElements.locationSelect.appendChild(option);
                 }
                 cartElements.locationGroup.style.display = 'block';
+
+                // Anunciar al lector que apareció el selector de ubicación
+                const areaLabel = area.charAt(0).toUpperCase() + area.slice(1);
+                announceToScreenReader(`${areaLabel} selected. Please choose your specific location from ${count} available options.`);
+
+                // Mover foco al selector de ubicación
+                setTimeout(() => {
+                    if (cartElements.locationSelect) {
+                        cartElements.locationSelect.focus();
+                    }
+                }, 100);
             } else {
                 cartElements.locationGroup.style.display = 'none';
             }
@@ -215,6 +256,17 @@ function setupReservationAreaToggle() {
                     cartElements.reservationLocationSelect.appendChild(option);
                 }
                 cartElements.reservationLocationGroup.style.display = 'block';
+
+                // Anunciar al lector que apareció un nuevo campo
+                const areaLabel = area.charAt(0).toUpperCase() + area.slice(1);
+                announceToScreenReader(`${areaLabel} selected. Please choose a specific location from ${count} available options.`);
+
+                // Mover foco al nuevo select de ubicación
+                setTimeout(() => {
+                    if (cartElements.reservationLocationSelect) {
+                        cartElements.reservationLocationSelect.focus();
+                    }
+                }, 100);
             } else {
                 cartElements.reservationLocationGroup.style.display = 'none';
             }
@@ -252,6 +304,8 @@ function populateReservationTimes() {
             option.value = '';
             option.textContent = 'Restaurant is closed on this day';
             cartElements.reservationTime.appendChild(option);
+            // Anunciar al lector que el restaurante está cerrado ese día
+            announceToScreenReader('The restaurant is closed on the selected day. Please choose a different date.');
         }
         return;
     }
@@ -262,6 +316,8 @@ function populateReservationTimes() {
         option.value = '';
         option.textContent = 'No available times for this date';
         cartElements.reservationTime.appendChild(option);
+        // Anunciar que no hay horas disponibles
+        announceToScreenReader('No available time slots for the selected date. Please choose another date.');
         return;
     }
 
@@ -271,6 +327,9 @@ function populateReservationTimes() {
         option.textContent = slot;
         cartElements.reservationTime.appendChild(option);
     });
+
+    // Anunciar cuántos horarios están disponibles
+    announceToScreenReader(`${slots.length} time slots available. Please select your preferred time.`);
 }
 
 function getRestaurantSchedule(date) {
@@ -364,8 +423,11 @@ function setupReservationModal() {
     if (cartElements.submitReservation) cartElements.submitReservation.addEventListener('click', submitReservation);
 }
 
+let _reservationOpenedFrom = null;
+
 function showReservationModal() {
     if (!cartElements.reservationModal || !cartElements.reservationOverlay) return;
+    _reservationOpenedFrom = document.activeElement;
 
     if (cartElements.reservationForm) {
         cartElements.reservationForm.reset();
@@ -381,8 +443,16 @@ function showReservationModal() {
     }
 
     cartElements.reservationModal.classList.add('active');
+    cartElements.reservationModal.setAttribute('aria-hidden', 'false');
     cartElements.reservationOverlay.classList.add('active');
     document.body.style.overflow = 'hidden';
+
+    // Mover foco al primer campo del formulario
+    const firstFocusable = getFirstFocusable(cartElements.reservationModal);
+    if (firstFocusable) firstFocusable.focus();
+
+    // Activar focus trap
+    cartElements.reservationModal.addEventListener('keydown', focusTrapReservation);
 }
 
 function hideReservationModal() {
@@ -392,8 +462,18 @@ function hideReservationModal() {
         cartElements.reservationStep.classList.remove('active');
     }
     cartElements.reservationModal.classList.remove('active');
+    cartElements.reservationModal.setAttribute('aria-hidden', 'true');
     cartElements.reservationOverlay.classList.remove('active');
     document.body.style.overflow = '';
+
+    // Quitar focus trap
+    cartElements.reservationModal.removeEventListener('keydown', focusTrapReservation);
+
+    // Devolver foco al botón que abrió el modal
+    if (_reservationOpenedFrom) {
+        _reservationOpenedFrom.focus();
+        _reservationOpenedFrom = null;
+    }
 }
 
 function validateReservationForm() {
@@ -403,8 +483,12 @@ function validateReservationForm() {
     let isValid = true;
     document.querySelectorAll('.form-group').forEach(group => {
         group.classList.remove('invalid');
+        // Limpiar mensaje visual
         const errorMsg = group.querySelector('.error-message');
         if (errorMsg) errorMsg.remove();
+        // Limpiar mensaje ARIA para lectores de pantalla
+        const ariaError = group.querySelector('[role="alert"]');
+        if (ariaError) ariaError.textContent = '';
     });
 
     if (!form['reservation-date'].value) {
@@ -479,38 +563,88 @@ function submitReservation() {
     if (cartElements.reservationForm) cartElements.reservationForm.reset();
 }
 
-// Mostrar notificación
+
+// Mostrar notificación - totalmente accesible para lectores de pantalla
 function showNotification(message, type = 'success') {
+    const liveRegion = document.getElementById('aria-live-region');
+
+    if (type === 'error') {
+        // Errores: anuncio INMEDIATO (interrumpe al lector de pantalla)
+        if (liveRegion) {
+            liveRegion.setAttribute('aria-live', 'assertive');
+            liveRegion.textContent = '';
+            setTimeout(() => { liveRegion.textContent = message; }, 50);
+        }
+    } else {
+        // Éxito / Info: anuncio cuando el lector no está ocupado
+        if (liveRegion) {
+            liveRegion.setAttribute('aria-live', 'polite');
+            liveRegion.textContent = '';
+            setTimeout(() => { liveRegion.textContent = message; }, 50);
+        }
+    }
+
+    // Burbuja visual que aparece en pantalla
     const notification = document.createElement('div');
     notification.className = `notification ${type} show`;
+    // role="alert" para error (urgente), role="status" para el resto (amigable)
+    notification.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    notification.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
+    notification.setAttribute('aria-atomic', 'true');
     notification.innerHTML = `
-        <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'times' : 'info'}"></i>
+        <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'times' : 'info'}" aria-hidden="true"></i>
         <span>${message}</span>
     `;
     document.body.appendChild(notification);
-    
+
     setTimeout(() => {
         notification.classList.remove('show');
-        setTimeout(() => notification.remove(), 500);
+        setTimeout(() => {
+            notification.remove();
+            // Restaurar modo polite en la región global
+            if (liveRegion) liveRegion.setAttribute('aria-live', 'polite');
+        }, 500);
     }, 2000);
 }
 
 // Mostrar/ocultar carrito
+let _cartOpenedFrom = null; // Guardar elemento que abrió el modal
+
 function showCart(e) {
     if (e) e.preventDefault();
+    _cartOpenedFrom = document.activeElement;
+
     cartElements.modal.classList.add('active');
     cartElements.overlay.classList.add('active');
+    cartElements.modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    
+
     // Mostrar siempre el paso 1 al abrir el carrito
     cartElements.step1.classList.add('active');
     cartElements.step2.classList.remove('active');
+
+    // Mover foco al primer elemento del modal
+    const firstFocusable = getFirstFocusable(cartElements.modal);
+    if (firstFocusable) firstFocusable.focus();
+
+    // Activar focus trap
+    cartElements.modal.addEventListener('keydown', focusTrapCart);
 }
 
 function hideCart() {
     cartElements.modal.classList.remove('active');
     cartElements.overlay.classList.remove('active');
+    cartElements.modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+
+    // Quitar focus trap
+    cartElements.modal.removeEventListener('keydown', focusTrapCart);
+
+    // Devolver foco al botón que abrió el modal
+    if (_cartOpenedFrom) {
+        _cartOpenedFrom.focus();
+        _cartOpenedFrom = null;
+    }
 }
 
 // Ir al formulario de checkout
@@ -519,60 +653,84 @@ function goToCheckout() {
         showNotification('The cart is empty. Add items to your cart before checkout.', 'info');
         return;
     }
-    
+
     cartElements.step1.classList.remove('active');
     cartElements.step2.classList.add('active');
+
+    // Mover foco al título del formulario y anunciarlo
+    const orderTitle = document.getElementById('order-form-title');
+    if (orderTitle) {
+        orderTitle.setAttribute('tabindex', '-1');
+        orderTitle.focus();
+    }
+    announceToScreenReader('Order Information form. Please fill in your details.');
 }
 
 // Volver al carrito desde el formulario
 function backToCart() {
     cartElements.step2.classList.remove('active');
     cartElements.step1.classList.add('active');
+
+    // Mover foco al título del carrito y anunciarlo
+    const cartTitle = document.getElementById('cart-modal-title');
+    if (cartTitle) {
+        cartTitle.setAttribute('tabindex', '-1');
+        cartTitle.focus();
+    }
+    announceToScreenReader('Back to your order. Review your items.');
 }
 
 // Actualizar vista del carrito
 function updateCart() {
     if (!cartElements.items) return;
-    
+
     cartElements.items.innerHTML = '';
-    
+
     if (cart.length === 0) {
-        cartElements.items.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
+        const emptyMsg = document.createElement('p');
+        emptyMsg.className = 'empty-cart';
+        emptyMsg.textContent = 'Your cart is empty';
+        cartElements.items.appendChild(emptyMsg);
         if (cartElements.total) cartElements.total.textContent = '$0.00';
         updateCartCount();
-        saveCartWithTimestamp(); // Guardar estado vacío
+        saveCartWithTimestamp();
         return;
     }
-    
+
     let total = 0;
     let itemCount = 0;
-    
+
     cart.forEach(item => {
         const itemTotal = item.product.price * item.quantity;
         total += itemTotal;
         itemCount += item.quantity;
-        
+
         const cartItem = document.createElement('div');
         cartItem.className = 'cart-item';
+        cartItem.setAttribute('role', 'listitem');
         cartItem.innerHTML = `
             <div class="cart-item-info">
                 <h4>${item.product.name}</h4>
                 <p>$${item.product.price.toFixed(2)} c/u</p>
             </div>
             <div class="cart-item-actions">
-                <div class="quantity-control">
-                    <button class="quantity-btn minus" data-id="${item.product.id}">-</button>
-                    <input type="number" class="quantity-input" value="${item.quantity}" min="1" data-id="${item.product.id}">
-                    <button class="quantity-btn plus" data-id="${item.product.id}">+</button>
+                <div class="quantity-control" role="group" aria-label="Quantity for ${item.product.name}">
+                    <button class="quantity-btn minus" data-id="${item.product.id}"
+                            aria-label="Decrease quantity of ${item.product.name}">-</button>
+                    <input type="number" class="quantity-input" value="${item.quantity}" min="1" data-id="${item.product.id}"
+                           aria-label="Quantity of ${item.product.name}">
+                    <button class="quantity-btn plus" data-id="${item.product.id}"
+                            aria-label="Increase quantity of ${item.product.name}">+</button>
                 </div>
-                <button class="remove-item" data-id="${item.product.id}">
-                    <i class="fas fa-trash"></i>
+                <button class="remove-item" data-id="${item.product.id}"
+                        aria-label="Remove ${item.product.name} from cart">
+                    <i class="fas fa-trash" aria-hidden="true"></i>
                 </button>
             </div>
         `;
         cartElements.items.appendChild(cartItem);
     });
-    
+
     if (cartElements.total) cartElements.total.textContent = `$${total.toFixed(2)}`;
     updateCartCount();
     saveCartWithTimestamp();
@@ -651,8 +809,12 @@ function validateForm() {
     // Limpiar estados previos de validación
     document.querySelectorAll('.form-group').forEach(group => {
         group.classList.remove('invalid');
+        // Limpiar mensaje visual
         const errorMsg = group.querySelector('.error-message');
         if (errorMsg) errorMsg.remove();
+        // Limpiar mensaje ARIA para lectores de pantalla
+        const ariaError = group.querySelector('[role="alert"]');
+        if (ariaError) ariaError.textContent = '';
     });
 
     // Validar campos obligatorios comunes
@@ -701,11 +863,22 @@ function validateForm() {
 function markFieldInvalid(field, message) {
     const formGroup = field.closest('.form-group');
     formGroup.classList.add('invalid');
-    
+
+    // 1) Mensaje visual (div .error-message)
     const errorMsg = document.createElement('div');
     errorMsg.className = 'error-message';
     errorMsg.textContent = message;
     formGroup.appendChild(errorMsg);
+
+    // 2) Mensaje ARIA: rellenar el span role="alert" vinculado con aria-describedby
+    //    para que el lector de pantalla lo anuncie automáticamente
+    const ariaErrorSpan = formGroup.querySelector('[role="alert"]');
+    if (ariaErrorSpan) {
+        ariaErrorSpan.textContent = message;
+    }
+
+    // 3) Mover el foco al campo con error para que el lector lo lea
+    field.focus();
 }
 
 // Enviar pedido
@@ -804,6 +977,64 @@ function resetForm() {
             cartElements.reservationLocationGroup.style.display = 'none';
         }
         hideAllDynamicFields();
+    }
+}
+
+// =====================================================
+// ACCESIBILIDAD: Focus Trap y Utilidades
+// =====================================================
+
+// Obtener todos los elementos focusables dentro de un contenedor
+function getFocusableElements(container) {
+    return Array.from(container.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(el => !el.closest('[style*="display: none"]') && !el.closest('[hidden]'));
+}
+
+// Obtener el primer elemento focusable
+function getFirstFocusable(container) {
+    return getFocusableElements(container)[0] || null;
+}
+
+// Focus trap para el modal de carrito
+function focusTrapCart(e) {
+    if (e.key !== 'Tab') return;
+    const focusable = getFocusableElements(cartElements.modal);
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (e.shiftKey) {
+        if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        }
+    } else {
+        if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    }
+}
+
+// Focus trap para el modal de reserva
+function focusTrapReservation(e) {
+    if (e.key !== 'Tab') return;
+    const focusable = getFocusableElements(cartElements.reservationModal);
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (e.shiftKey) {
+        if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        }
+    } else {
+        if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
     }
 }
 

@@ -20,123 +20,142 @@
     </script>
 </head>
 <body>
+    <!-- Skip link para usuarios de teclado y lectores de pantalla -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Región de anuncios dinámicos para lectores de pantalla -->
+    <div id="aria-live-region" aria-live="polite" aria-atomic="true"></div>
+
     <!-- Imported Navbar -->
     <div id="navbar-placeholder"></div>
 
+    <!-- Main content anchor para el skip link -->
+    <main id="main-content">
+
     <!-- Hero Section -->
-    <section class="hero" id="home">
+    <section class="hero" id="home" aria-label="Welcome to Huanchaco Peruvian Food">
         <div class="hero-content">
             <h1 class="hero-title">HUANCHACO PERUVIAN FOOD</h1>
             <p class="hero-subtitle">Discover the true taste of Peru in every bite</p>
-            <div class="hero-buttons">
+            <div class="hero-buttons" role="group" aria-label="Main actions">
                 <a href="#menu" class="btn btn-primary">See Our Menu</a>
-                <a href="#" class="btn btn-primary" id="make-reservation-btn">Make a Reservation</a>
+                <a href="#reservation-modal" class="btn btn-primary" id="make-reservation-btn" role="button" aria-haspopup="dialog">Make a Reservation</a>
                 <a href="#contact" class="btn btn-outline">Contact Us</a>
             </div>
         </div>
     </section>
 
-    <section class="about" id="about">
+    <section class="about" id="about" aria-labelledby="about-title">
         <div class="container">
-            <h2 class="section-title">Our Story</h2>
+            <h2 class="section-title" id="about-title">Our Story</h2>
             <div class="about-content">
                 <div class="about-text">
                     <p>We are a restaurant inspired by the flavors and traditions of Northern Peru. Every dish is made with love and authentic ingredients, bringing you closer to the true taste of Peru. At Huanchaco, we are proud to share our culture and traditions with every guest.</p>
                 </div>
                 <div class="about-image">
-                    <img src="./images/restaurant-exterior.jpg" alt="Restaurant exterior" loading="lazy">
+                    <img src="./images/restaurant-exterior.jpg" alt="Exterior of Huanchaco Peruvian Food restaurant in Brentwood, California" loading="lazy">
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Menu Section -->
-    <section class="menu" id="menu">
+    <section class="menu" id="menu" aria-labelledby="menu-title">
         <div class="container">
-            <h2 class="section-title">Our Menu</h2>
+            <h2 class="section-title" id="menu-title">Our Menu</h2>
             <p class="section-subtitle">Delicious dishes prepared with fresh ingredients</p>
             
-            <div class="menu-filters">
-                <button class="filter-btn" data-category="all">All</button>
-                <button class="filter-btn" data-category="peruvian-breakfast">Peruvian Breakfast</button>
-                <button class="filter-btn" data-category="appetizers">Appetizers</button>
-                <button class="filter-btn" data-category="seafood">Seafood</button>
-                <button class="filter-btn" data-category="peruvian-classics">Peruvian Classics</button>
-                <button class="filter-btn" data-category="traditional-specials">Traditional Specials</button>
-                <button class="filter-btn" data-category="pollo-a-la-brasa">Pollo a la Brasa</button>
-                <button class="filter-btn" data-category="desserts">Desserts</button>
-                <button class="filter-btn" data-category="kids-menu">Kids Menu</button>
-                <button class="filter-btn" data-category="drinks">Drinks</button>
-                <button class="filter-btn" data-category="gluten-free-options">Gluten-Free Options</button>
-                <button class="filter-btn" data-category="vegan-options">Vegan Options</button>
-                <button class="filter-btn" data-category="extras-sides">Extras & Sides</button>
+            <div class="menu-filters" role="toolbar" aria-label="Filter menu by category">
+                <button class="filter-btn" data-category="all" aria-pressed="true">All</button>
+                <button class="filter-btn" data-category="peruvian-breakfast" aria-pressed="false">Peruvian Breakfast</button>
+                <button class="filter-btn" data-category="appetizers" aria-pressed="false">Appetizers</button>
+                <button class="filter-btn" data-category="seafood" aria-pressed="false">Seafood</button>
+                <button class="filter-btn" data-category="peruvian-classics" aria-pressed="false">Peruvian Classics</button>
+                <button class="filter-btn" data-category="traditional-specials" aria-pressed="false">Traditional Specials</button>
+                <button class="filter-btn" data-category="pollo-a-la-brasa" aria-pressed="false">Pollo a la Brasa</button>
+                <button class="filter-btn" data-category="desserts" aria-pressed="false">Desserts</button>
+                <button class="filter-btn" data-category="kids-menu" aria-pressed="false">Kids Menu</button>
+                <button class="filter-btn" data-category="drinks" aria-pressed="false">Drinks</button>
+                <button class="filter-btn" data-category="gluten-free-options" aria-pressed="false">Gluten-Free Options</button>
+                <button class="filter-btn" data-category="vegan-options" aria-pressed="false">Vegan Options</button>
+                <button class="filter-btn" data-category="extras-sides" aria-pressed="false">Extras &amp; Sides</button>
             </div>
+
+            <!-- Status region for filter results -->
+            <p id="filter-status" class="sr-only" aria-live="polite" aria-atomic="true"></p>
             
-            <div class="menu-items" id="menu-items">
+            <div class="menu-items" id="menu-items" role="list" aria-label="Menu items">
                 <!-- Products will be loaded dynamically from JS -->
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section class="contact" id="contact">
+    <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="container">
-            <h2 class="section-title">Contact Us</h2>
+            <h2 class="section-title" id="contact-title">Contact Us</h2>
             <div class="contact-content">
-                <div class="contact-info">
-                    <div class="info-item">
-                        <i class="fas fa-map-marker-alt"></i>
+                <div class="contact-info" role="list" aria-label="Contact information">
+                    <div class="info-item" role="listitem">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                         <p>609 1st street Brentwood California 94513</p>
                     </div>
-                    <div class="info-item">
-                        <i class="fas fa-phone"></i>
-                        <p><a href="tel:+19255051486">+1 (925) 505-1486</a></p>
+                    <div class="info-item" role="listitem">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <p><a href="tel:+19255051486" aria-label="Call us at +1 925 505 1486">+1 (925) 505-1486</a></p>
                     </div>
-                    <div class="info-item">
-                        <i class="fab fa-whatsapp"></i>
+                    <div class="info-item" role="listitem">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
                         <p>
-                            <a href="https://wa.me/19255051486?text=Hello%2C%20I%20want%20more%20information..." target="_blank">Send message via WhatsApp</a>
+                            <a href="https://wa.me/19255051486?text=Hello%2C%20I%20want%20more%20information..." target="_blank" aria-label="Send us a message via WhatsApp (opens in new tab)">Send message via WhatsApp</a>
                         </p>
                     </div>
-                    <div class="info-item">
-                        <i class="fas fa-clock"></i>
+                    <div class="info-item" role="listitem">
+                        <i class="fas fa-clock" aria-hidden="true"></i>
                         <p>Tuesday to Friday: 11 AM - 8 PM</p>
                     </div>
-                    <div class="info-item">
-                        <i class="fas fa-clock"></i>
+                    <div class="info-item" role="listitem">
+                        <i class="fas fa-clock" aria-hidden="true"></i>
                         <p>Saturday: 9 AM - 8 PM</p>
                     </div>
-                    <div class="info-item">
-                        <i class="fas fa-clock"></i>
+                    <div class="info-item" role="listitem">
+                        <i class="fas fa-clock" aria-hidden="true"></i>
                         <p>Sunday: 9 AM - 6 PM</p>
                     </div>
                 </div>
                 <div class="contact-map">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3146.9491658148986!2d-121.69684672464234!3d37.93161800311057!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808ffe95b3fe6f37%3A0xb4f94c52cf66b2fa!2s609%201st%20St%2C%20Brentwood%2C%20CA%2094513%2C%20EE.%20UU.!5e0!3m2!1ses!2spe!4v1779996263327!5m2!1ses!2spe" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3146.9491658148986!2d-121.69684672464234!3d37.93161800311057!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808ffe95b3fe6f37%3A0xb4f94c52cf66b2fa!2s609%201st%20St%2C%20Brentwood%2C%20CA%2094513%2C%20EE.%20UU.!5e0!3m2!1ses!2spe!4v1779996263327!5m2!1ses!2spe" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map showing Huanchaco Peruvian Food location at 609 1st Street, Brentwood, California"></iframe>
                 </div>
             </div>
         </div>
     </section>
 
+    </main><!-- end #main-content -->
+
     <!-- Imported Footer -->
     <div id="footer-placeholder"></div>
 
     <!-- Floating Cart Button -->
-    <button type="button" class="cart-float" id="cart-btn">
-        <i class="fas fa-shopping-cart"></i>
-        <span class="cart-count" id="cart-count">0</span>
+    <button type="button" class="cart-float" id="cart-btn" aria-label="Open cart, 0 items" aria-haspopup="dialog">
+        <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+        <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
     </button>
 
     <!-- Cart Modal -->
-    <div class="cart-overlay" id="cart-overlay"></div>
-    <div class="cart-container" id="cart-modal">
+    <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+    <div class="cart-container" id="cart-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="cart-modal-title"
+         aria-hidden="true">
+
         <!-- Step 1: Cart View -->
         <div class="cart-step" id="cart-step-1">
             <div class="cart-header">
-                <h3>Your Order</h3>
-                <button class="close-cart" id="close-cart">&times;</button>
+                <h3 id="cart-modal-title">Your Order</h3>
+                <button class="close-cart" id="close-cart" aria-label="Close cart">&times;</button>
             </div>
-            <div class="cart-items" id="cart-items">
+            <div class="cart-items" id="cart-items" aria-live="polite" aria-label="Items in your cart">
                 <!-- Cart items will be added here dynamically -->
             </div>
             <div class="cart-footer">
@@ -144,121 +163,160 @@
                     <span>Total:</span>
                     <span id="cart-total">$0.00</span>
                 </div>
-                <button class="btn btn-primary" id="checkout">Checkout</button>
+                <button class="btn btn-primary" id="checkout" aria-label="Proceed to checkout, step 2 of 2">Checkout</button>
             </div>
         </div>
 
         <!-- Step 2: Order Information Form -->
         <div class="cart-step" id="cart-step-2">
             <div class="cart-header">
-                <button class="back-to-cart" id="back-to-cart">
-                    <i class="fas fa-arrow-left"></i>
+                <button class="back-to-cart" id="back-to-cart" aria-label="Back to cart, step 1 of 2">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
                 </button>
-                <h3>Order Information</h3>
-                <button class="close-cart" id="close-cart-2">&times;</button>
+                <h3 id="order-form-title">Order Information</h3>
+                <button class="close-cart" id="close-cart-2" aria-label="Close order form">&times;</button>
             </div>
             <div class="customer-info">
-                <form id="order-form">
+                <form id="order-form" novalidate>
                     <div class="form-group">
                         <label for="customer-name">Name *</label>
-                        <input type="text" id="customer-name" required>
+                        <input type="text" id="customer-name" required
+                               autocomplete="name"
+                               aria-required="true"
+                               aria-describedby="customer-name-error">
+                        <span id="customer-name-error" class="sr-only" role="alert"></span>
                     </div>
                     <div class="form-group">
                         <label for="customer-phone">Phone *</label>
-                        <input type="tel" id="customer-phone" required>
+                        <input type="tel" id="customer-phone" required
+                               autocomplete="tel"
+                               aria-required="true"
+                               aria-describedby="customer-phone-error">
+                        <span id="customer-phone-error" class="sr-only" role="alert"></span>
                     </div>
                     <div class="form-group">
                         <label>Payment Type</label>
-                        <div class="pay-at-restaurant-info">
+                        <div class="pay-at-restaurant-info" role="note" aria-label="Payment: Pay at restaurant">
                             <span>Pay at restaurant</span>
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="order-type">Order Type *</label>
-                        <select id="order-type" name="order-type" required>
+                        <select id="order-type" name="order-type" required
+                                aria-required="true"
+                                aria-describedby="order-type-error">
                             <option value="">Select</option>
                             <option value="takeaway">Takeaway / Pick Up</option>
                             <option value="dinein">Dine In</option>
                         </select>
+                        <span id="order-type-error" class="sr-only" role="alert"></span>
                     </div>
-                    <div class="delivery-fields" id="pickup-fields">
+                    <div class="delivery-fields" id="pickup-fields" aria-live="polite">
                         <div class="form-group">
                             <label for="pickup-time">Estimated Pick Up Time *</label>
-                            <select id="pickup-time" name="pickup-time">
+                            <select id="pickup-time" name="pickup-time"
+                                    aria-required="true"
+                                    aria-describedby="pickup-time-error">
                                 <option value="">Select</option>
                                 <option value="20-25">20 - 25 minutes</option>
                                 <option value="25-30">25 - 30 minutes</option>
                                 <option value="30-plus">30 minutes or more</option>
                             </select>
+                            <span id="pickup-time-error" class="sr-only" role="alert"></span>
                         </div>
                     </div>
-                    <div class="delivery-fields" id="dinein-fields">
+                    <div class="delivery-fields" id="dinein-fields" aria-live="polite">
                         <div class="form-group">
                             <label for="dinein-area">Eat In Area *</label>
-                            <select id="dinein-area" name="dinein-area">
+                            <select id="dinein-area" name="dinein-area"
+                                    aria-required="true"
+                                    aria-describedby="dinein-area-error">
                                 <option value="">Select</option>
                                 <option value="table">Table</option>
                                 <option value="bar">Bar</option>
                                 <option value="outside">Outside</option>
                             </select>
+                            <span id="dinein-area-error" class="sr-only" role="alert"></span>
                         </div>
                         <div class="form-group" id="location-group" style="display: none;">
                             <label for="location-selection">Location *</label>
-                            <select id="location-selection" name="location-selection">
+                            <select id="location-selection" name="location-selection"
+                                    aria-required="true"
+                                    aria-describedby="location-selection-error">
                                 <option value="">Select</option>
                             </select>
+                            <span id="location-selection-error" class="sr-only" role="alert"></span>
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="order-notes">Notes</label>
-                        <textarea id="order-notes" name="order-notes" rows="2"></textarea>
+                        <textarea id="order-notes" name="order-notes" rows="2"
+                                  aria-label="Additional notes for your order (optional)"></textarea>
                     </div>
                 </form>
             </div>
             <div class="form-actions">
-                <button class="btn btn-outline" id="cancel-order">Cancel</button>
-                <button class="btn btn-primary" id="submit-order">Submit Order <i class="fab fa-whatsapp" style="margin-left:8px;"></i></button>
+                <button class="btn btn-outline" id="cancel-order" aria-label="Cancel and go back to cart">Cancel</button>
+                <button class="btn btn-primary" id="submit-order" aria-label="Submit order via WhatsApp">Submit Order <i class="fab fa-whatsapp" aria-hidden="true" style="margin-left:8px;"></i></button>
             </div>
         </div>
     </div>
 
-    <div class="cart-overlay reservation-overlay" id="reservation-overlay"></div>
-    <div class="cart-container reservation-container" id="reservation-modal">
+    <div class="cart-overlay reservation-overlay" id="reservation-overlay" aria-hidden="true"></div>
+    <div class="cart-container reservation-container" id="reservation-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="reservation-modal-title"
+         aria-hidden="true">
         <div class="cart-step" id="reservation-step">
             <div class="cart-header">
-                <h3>Make a Reservation</h3>
-                <button class="close-cart" id="close-reservation">&times;</button>
+                <h3 id="reservation-modal-title">Make a Reservation</h3>
+                <button class="close-cart" id="close-reservation" aria-label="Close reservation form">&times;</button>
             </div>
             <div class="customer-info">
-                <form id="reservation-form">
+                <form id="reservation-form" novalidate>
                     <div class="form-group">
                         <label for="reservation-date">Reservation Date *</label>
-                        <input type="date" id="reservation-date" name="reservation-date" required>
+                        <input type="date" id="reservation-date" name="reservation-date" required
+                               aria-required="true"
+                               aria-describedby="reservation-date-error">
+                        <span id="reservation-date-error" class="sr-only" role="alert"></span>
                     </div>
                     <div class="form-group">
                         <label for="reservation-time">Reservation Time *</label>
-                        <select id="reservation-time" name="reservation-time" required>
+                        <select id="reservation-time" name="reservation-time" required
+                                aria-required="true"
+                                aria-describedby="reservation-time-error">
                             <option value="">Select</option>
                         </select>
+                        <span id="reservation-time-error" class="sr-only" role="alert"></span>
                     </div>
                     <div class="form-group">
                         <label for="reservation-area">Reservation Area *</label>
-                        <select id="reservation-area" name="reservation-area" required>
+                        <select id="reservation-area" name="reservation-area" required
+                                aria-required="true"
+                                aria-describedby="reservation-area-error">
                             <option value="">Select</option>
                             <option value="table">Table</option>
                             <option value="bar">Bar</option>
                             <option value="outside">Outside</option>
                         </select>
+                        <span id="reservation-area-error" class="sr-only" role="alert"></span>
                     </div>
                     <div class="form-group" id="reservation-location-group" style="display: none;">
                         <label for="reservation-location-selection">Location *</label>
-                        <select id="reservation-location-selection" name="reservation-location-selection" required>
+                        <select id="reservation-location-selection" name="reservation-location-selection" required
+                                aria-required="true"
+                                aria-describedby="reservation-location-error">
                             <option value="">Select</option>
                         </select>
+                        <span id="reservation-location-error" class="sr-only" role="alert"></span>
                     </div>
                     <div class="form-group">
                         <label for="reservation-people">Number of People *</label>
-                        <select id="reservation-people" name="reservation-people" required>
+                        <select id="reservation-people" name="reservation-people" required
+                                aria-required="true"
+                                aria-describedby="reservation-people-error">
                             <option value="">Select</option>
                             <option value="1">1 person</option>
                             <option value="2">2 people</option>
@@ -269,12 +327,13 @@
                             <option value="7">7 people</option>
                             <option value="8">8 people</option>
                         </select>
+                        <span id="reservation-people-error" class="sr-only" role="alert"></span>
                     </div>
                 </form>
             </div>
             <div class="form-actions">
-                <button type="button" class="btn btn-outline" id="cancel-reservation">Cancel</button>
-                <button type="button" class="btn btn-primary" id="submit-reservation">Make Reservation <i class="fab fa-whatsapp" style="margin-left:8px;"></i></button>
+                <button type="button" class="btn btn-outline" id="cancel-reservation" aria-label="Cancel and close reservation form">Cancel</button>
+                <button type="button" class="btn btn-primary" id="submit-reservation" aria-label="Submit reservation via WhatsApp">Make Reservation <i class="fab fa-whatsapp" aria-hidden="true" style="margin-left:8px;"></i></button>
             </div>
         </div>
     </div>
