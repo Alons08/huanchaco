@@ -128,3 +128,31 @@ window.addEventListener('scroll', function() {
         }
     }
 });
+
+// Manejador de navegación para enlaces internos (#menu, #contact, #about)
+// Evita que los lectores de pantalla devuelvan la vista al Hero tras hacer clic
+document.addEventListener('click', function(e) {
+    const anchor = e.target.closest('a[href^="#"]');
+    if (!anchor) return;
+
+    const href = anchor.getAttribute('href');
+    if (!href || href === '#' || href.startsWith('#cart') || href.startsWith('#reservation')) return;
+
+    const targetElement = document.querySelector(href);
+    if (targetElement) {
+        e.preventDefault();
+
+        // Asegurar que la sección de destino sea enfocable
+        if (!targetElement.hasAttribute('tabindex')) {
+            targetElement.setAttribute('tabindex', '-1');
+        }
+
+        // Desplazamiento suave a la sección
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // Mover foco del lector de pantalla a la sección de destino para bloquear la posición
+        setTimeout(() => {
+            targetElement.focus({ preventScroll: true });
+        }, 300);
+    }
+});

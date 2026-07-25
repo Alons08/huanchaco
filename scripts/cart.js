@@ -72,6 +72,7 @@ const cartElements = {
     count: document.getElementById('cart-count'),
     close: document.getElementById('close-cart'),
     close2: document.getElementById('close-cart-2'),
+    closeBtn: document.getElementById('close-cart-btn'),
     checkout: document.getElementById('checkout'),
     backToCart: document.getElementById('back-to-cart'),
     cancelOrder: document.getElementById('cancel-order'),
@@ -398,6 +399,7 @@ function isSameDate(a, b) {
         if (cartElements.btn) cartElements.btn.addEventListener('click', showCart);
         if (cartElements.close) cartElements.close.addEventListener('click', hideCart);
         if (cartElements.close2) cartElements.close2.addEventListener('click', hideCart);
+        if (cartElements.closeBtn) cartElements.closeBtn.addEventListener('click', hideCart);
         if (cartElements.overlay) cartElements.overlay.addEventListener('click', hideCart);
         if (cartElements.checkout) cartElements.checkout.addEventListener('click', goToCheckout);
         if (cartElements.backToCart) cartElements.backToCart.addEventListener('click', backToCart);
@@ -468,6 +470,9 @@ function hideReservationModal() {
 
     // Quitar focus trap
     cartElements.reservationModal.removeEventListener('keydown', focusTrapReservation);
+
+    // Anunciar al lector de pantalla que la reserva se cerró
+    announceToScreenReader('Reservation form closed');
 
     // Devolver foco al botón que abrió el modal
     if (_reservationOpenedFrom) {
@@ -639,6 +644,9 @@ function hideCart() {
 
     // Quitar focus trap
     cartElements.modal.removeEventListener('keydown', focusTrapCart);
+
+    // Anunciar al lector de pantalla que el carrito se cerró
+    announceToScreenReader('Cart closed');
 
     // Devolver foco al botón que abrió el modal
     if (_cartOpenedFrom) {

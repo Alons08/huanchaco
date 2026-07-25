@@ -33,7 +33,7 @@
     <main id="main-content">
 
     <!-- Hero Section -->
-    <section class="hero" id="home" aria-label="Welcome to Huanchaco Peruvian Food">
+    <section class="hero" id="home" tabindex="-1" aria-label="Welcome to Huanchaco Peruvian Food">
         <div class="hero-content">
             <h1 class="hero-title">HUANCHACO PERUVIAN FOOD</h1>
             <p class="hero-subtitle">Discover the true taste of Peru in every bite</p>
@@ -45,7 +45,7 @@
         </div>
     </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
+    <section class="about" id="about" tabindex="-1" aria-labelledby="about-title">
         <div class="container">
             <h2 class="section-title" id="about-title">Our Story</h2>
             <div class="about-content">
@@ -60,7 +60,7 @@
     </section>
 
     <!-- Menu Section -->
-    <section class="menu" id="menu" aria-labelledby="menu-title">
+    <section class="menu" id="menu" tabindex="-1" aria-labelledby="menu-title">
         <div class="container">
             <h2 class="section-title" id="menu-title">Our Menu</h2>
             <p class="section-subtitle">Delicious dishes prepared with fresh ingredients</p>
@@ -91,7 +91,7 @@
     </section>
 
     <!-- Contact Section -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
+    <section class="contact" id="contact" tabindex="-1" aria-labelledby="contact-title">
         <div class="container">
             <h2 class="section-title" id="contact-title">Contact Us</h2>
             <div class="contact-content">
@@ -153,7 +153,7 @@
         <div class="cart-step" id="cart-step-1">
             <div class="cart-header">
                 <h3 id="cart-modal-title">Your Order</h3>
-                <button class="close-cart" id="close-cart" aria-label="Close cart">&times;</button>
+                <button type="button" class="close-cart" id="close-cart" aria-label="Close cart">&times;</button>
             </div>
             <div class="cart-items" id="cart-items" aria-live="polite" aria-label="Items in your cart">
                 <!-- Cart items will be added here dynamically -->
@@ -163,18 +163,21 @@
                     <span>Total:</span>
                     <span id="cart-total">$0.00</span>
                 </div>
-                <button class="btn btn-primary" id="checkout" aria-label="Proceed to checkout, step 2 of 2">Checkout</button>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel" id="close-cart-btn" aria-label="Close cart">Close</button>
+                    <button type="button" class="btn btn-primary" id="checkout" aria-label="Proceed to checkout, step 2 of 2">Checkout</button>
+                </div>
             </div>
         </div>
 
         <!-- Step 2: Order Information Form -->
         <div class="cart-step" id="cart-step-2">
             <div class="cart-header">
-                <button class="back-to-cart" id="back-to-cart" aria-label="Back to cart, step 1 of 2">
+                <button type="button" class="back-to-cart" id="back-to-cart" aria-label="Back to cart, step 1 of 2">
                     <i class="fas fa-arrow-left" aria-hidden="true"></i>
                 </button>
                 <h3 id="order-form-title">Order Information</h3>
-                <button class="close-cart" id="close-cart-2" aria-label="Close order form">&times;</button>
+                <button type="button" class="close-cart" id="close-cart-2" aria-label="Close order form">&times;</button>
             </div>
             <div class="customer-info">
                 <form id="order-form" novalidate>
@@ -256,8 +259,8 @@
                 </form>
             </div>
             <div class="form-actions">
-                <button class="btn btn-outline" id="cancel-order" aria-label="Cancel and go back to cart">Cancel</button>
-                <button class="btn btn-primary" id="submit-order" aria-label="Submit order via WhatsApp">Submit Order <i class="fab fa-whatsapp" aria-hidden="true" style="margin-left:8px;"></i></button>
+                <button type="button" class="btn btn-cancel" id="cancel-order" aria-label="Cancel and go back to cart">Cancel</button>
+                <button type="button" class="btn btn-primary" id="submit-order" aria-label="Submit order via WhatsApp">Submit Order <i class="fab fa-whatsapp" aria-hidden="true" style="margin-left:8px;"></i></button>
             </div>
         </div>
     </div>
@@ -271,7 +274,7 @@
         <div class="cart-step" id="reservation-step">
             <div class="cart-header">
                 <h3 id="reservation-modal-title">Make a Reservation</h3>
-                <button class="close-cart" id="close-reservation" aria-label="Close reservation form">&times;</button>
+                <button type="button" class="close-cart" id="close-reservation" aria-label="Close reservation form">&times;</button>
             </div>
             <div class="customer-info">
                 <form id="reservation-form" novalidate>
@@ -332,7 +335,7 @@
                 </form>
             </div>
             <div class="form-actions">
-                <button type="button" class="btn btn-outline" id="cancel-reservation" aria-label="Cancel and close reservation form">Cancel</button>
+                <button type="button" class="btn btn-cancel" id="cancel-reservation" aria-label="Cancel and close reservation form">Cancel</button>
                 <button type="button" class="btn btn-primary" id="submit-reservation" aria-label="Submit reservation via WhatsApp">Make Reservation <i class="fab fa-whatsapp" aria-hidden="true" style="margin-left:8px;"></i></button>
             </div>
         </div>

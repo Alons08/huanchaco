@@ -54,6 +54,10 @@
     border-radius: 3px;
 }
 
+section[tabindex="-1"]:focus {
+    outline: none;
+}
+
 /* Foco en botones y enlaces */
 a:focus-visible,
 button:focus-visible {
@@ -203,7 +207,10 @@ body {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
-#cancel-order {
+.btn-cancel,
+#cancel-order,
+#close-cart-btn,
+#cancel-reservation {
     background-color: var(--danger-color);
     color: var(--white);
     border: none;
@@ -213,15 +220,24 @@ body {
     font-weight: 600;
     transition: background 0.3s ease;
     font-size: 0.9rem;
+    display: inline-block;
+    text-decoration: none;
 }
 
-#cancel-order:hover {
+.btn-cancel:hover,
+#cancel-order:hover,
+#close-cart-btn:hover,
+#cancel-reservation:hover {
     background-color: #c0392b;
+    color: var(--white);
+    transform: none;
+    box-shadow: none;
 }
 
-#checkout {
-    display: block;
-    margin: 0 auto;
+#checkout,
+#submit-order,
+#submit-reservation {
+    display: inline-block;
 }
 
 /* Section Styles */
@@ -817,15 +833,22 @@ body {
 .close-cart {
     background: none;
     border: none;
-    font-size: 1.5rem;
+    font-size: 1.8rem;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
     color: var(--gray);
     transition: all 0.3s ease;
+    border-radius: 50%;
+    z-index: 10;
 }
 
 .close-cart:hover {
     color: var(--danger-color);
-    transform: rotate(90deg);
+    background-color: rgba(231, 76, 60, 0.1);
 }
 
 /* Back to Cart Button */
@@ -895,6 +918,12 @@ body {
     padding: 15px;
     border-top: 1px solid var(--light-gray);
     background-color: var(--white);
+}
+
+.cart-footer .form-actions {
+    padding: 0;
+    border-top: none;
+    background: transparent;
 }
 
 .cart-total {
