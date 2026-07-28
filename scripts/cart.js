@@ -304,8 +304,7 @@ function setupReservationDateListeners() {
 
 function setReservationDateMin() {
     if (!cartElements.reservationDate) return;
-    const today = new Date();
-    const dateString = today.toISOString().split('T')[0];
+    const dateString = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Los_Angeles' });
     cartElements.reservationDate.min = dateString;
 }
 
@@ -372,7 +371,7 @@ function getRestaurantSchedule(date) {
 function getTimeSlots(openHour, closeHour, selectedDate) {
     const slots = [];
     const date = selectedDate ? new Date(selectedDate) : null;
-    const now = new Date();
+    const now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
 
     let currentHour = openHour;
     let currentMinute = 0;
@@ -536,9 +535,7 @@ function validateReservationForm() {
     if (!form['reservation-area'].value) {
         markFieldInvalid(form['reservation-area'], 'Please select reservation area');
         isValid = false;
-    }
-
-    if (!form['reservation-location-selection'].value) {
+    } else if (!form['reservation-location-selection'].value) {
         markFieldInvalid(form['reservation-location-selection'], 'Please select reservation location');
         isValid = false;
     }
@@ -1020,8 +1017,7 @@ function validateForm() {
         if (!dineInArea) {
             markFieldInvalid(form['dinein-area'], 'Please select dining area');
             isValid = false;
-        }
-        if (!form['location-selection'].value) {
+        } else if (!form['location-selection'].value) {
             markFieldInvalid(form['location-selection'], 'Please select table / bar / outside area');
             isValid = false;
         }
