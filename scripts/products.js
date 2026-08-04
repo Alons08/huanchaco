@@ -861,6 +861,20 @@ function setupFilters() {
             this.classList.add('active');
             this.setAttribute('aria-pressed', 'true');
             renderProducts(this.dataset.category);
+
+            // En vista móvil, hacer scroll hasta los productos del menú
+            if (window.innerWidth <= 768) {
+                const menuItems = document.getElementById('menu-items');
+                if (menuItems) {
+                    setTimeout(() => {
+                        const navbar = document.querySelector('.navbar');
+                        const navbarHeight = navbar ? navbar.offsetHeight : 75;
+                        const gap = 12; // pequeño margen visual encima de los productos
+                        const elementTop = menuItems.getBoundingClientRect().top + window.scrollY;
+                        window.scrollTo({ top: elementTop - navbarHeight - gap, behavior: 'smooth' });
+                    }, 80);
+                }
+            }
         });
     });
 }
