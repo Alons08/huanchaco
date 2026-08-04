@@ -650,6 +650,15 @@ const products = [
         available: true
     },
     {
+        id: 207,
+        name: "Guarana",
+        category: "drinks",
+        price: 3.00,
+        description: "Soda with Amazonian guaraná flavor.",
+        image: "./images/menu/guarana.jpg",
+        available: true
+    },
+    {
         id: 114,
         name: "Fish Ceviche",
         category: "gluten-free-options",
