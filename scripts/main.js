@@ -196,6 +196,9 @@ function checkClosedDay() {
         // Foco al título para accesibilidad
         const title = document.getElementById('closed-modal-title');
         if (title) setTimeout(() => title.focus({ preventScroll: true }), 100);
+
+        // Activar focus trap
+        modal.addEventListener('keydown', focusTrapClosed);
     }, 600);
 
     function dismissClosed() {
@@ -205,10 +208,40 @@ function checkClosedDay() {
         modal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
         document.removeEventListener('keydown', handleClosedEsc);
+        modal.removeEventListener('keydown', focusTrapClosed);
+
+        // Devolver foco al skip link para iniciar navegación en la cabecera
+        const skipLink = document.querySelector('.skip-link');
+        if (skipLink) {
+            skipLink.focus();
+        }
     }
 
     function handleClosedEsc(e) {
         if (e.key === 'Escape') dismissClosed();
+    }
+
+    function focusTrapClosed(e) {
+        if (e.key !== 'Tab') return;
+        const focusable = Array.from(modal.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(el => !el.closest('[style*="display: none"]') && !el.closest('[hidden]'));
+        
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey) {
+            if (document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            }
+        } else {
+            if (document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
     }
 
     if (closeBtn) closeBtn.addEventListener('click', dismissClosed);

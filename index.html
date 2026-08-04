@@ -34,7 +34,7 @@
                 <i class="fas fa-moon"></i>
             </div>
             <span class="closed-badge">Closed Today</span>
-            <h2 class="closed-title" id="closed-modal-title">We're resting today</h2>
+            <h2 class="closed-title" id="closed-modal-title" tabindex="-1">We're resting today</h2>
             <p class="closed-subtitle">Monday is our day off. We look forward to seeing you the rest of the week!</p>
             <div class="closed-schedule" aria-label="Weekly schedule">
                 <div class="closed-schedule-row closed-schedule-today">
@@ -64,7 +64,7 @@
     <div id="navbar-placeholder"></div>
 
     <!-- Main content anchor para el skip link -->
-    <main id="main-content">
+    <main id="main-content" tabindex="-1" style="outline: none;">
 
     <!-- Hero Section -->
     <section class="hero" id="home" tabindex="-1" aria-labelledby="hero-title">
@@ -310,7 +310,7 @@
                     </div>
                     <div class="rating-stars">
                         <span class="rating-value">4.8</span>
-                        <div class="stars" aria-label="4.8 out of 5 stars">
+                        <div class="stars" role="img" aria-label="4.8 out of 5 stars">
                             <i class="fas fa-star" aria-hidden="true"></i>
                             <i class="fas fa-star" aria-hidden="true"></i>
                             <i class="fas fa-star" aria-hidden="true"></i>
@@ -326,8 +326,8 @@
                 <!-- Review 1: Hugo C. -->
                 <div class="review-card">
                     <div class="review-user">
-                        <div class="user-avatar" style="background-color: #be9f50; position: relative; overflow: hidden; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                            <img src="images/customers/hugo.jpg" alt="Hugo C." style="position: absolute; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" onerror="this.style.display='none'">
+                        <div class="user-avatar" aria-hidden="true" style="background-color: #be9f50; position: relative; overflow: hidden; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <img src="images/customers/hugo.jpg" alt="" style="position: absolute; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" onerror="this.style.display='none'">
                             <span class="avatar-placeholder" style="font-weight: 700; color: #fff;">HC</span>
                         </div>
                         <div class="user-meta">
@@ -335,7 +335,7 @@
                             <span class="user-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Elite '26</span>
                         </div>
                     </div>
-                    <div class="review-stars">
+                    <div class="review-stars" role="img" aria-label="5 out of 5 stars">
                         <i class="fas fa-star" aria-hidden="true"></i>
                         <i class="fas fa-star" aria-hidden="true"></i>
                         <i class="fas fa-star" aria-hidden="true"></i>
@@ -349,8 +349,8 @@
                 <!-- Review 2: Mario L. -->
                 <div class="review-card">
                     <div class="review-user">
-                        <div class="user-avatar" style="background-color: #dfcba0; position: relative; overflow: hidden; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                            <img src="images/customers/mario.jpg" alt="Mario L." style="position: absolute; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" onerror="this.style.display='none'">
+                        <div class="user-avatar" aria-hidden="true" style="background-color: #dfcba0; position: relative; overflow: hidden; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <img src="images/customers/mario.jpg" alt="" style="position: absolute; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" onerror="this.style.display='none'">
                             <span class="avatar-placeholder" style="font-weight: 700; color: #030a16;">ML</span>
                         </div>
                         <div class="user-meta">
@@ -358,7 +358,7 @@
                             <span class="user-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Verified Reviewer</span>
                         </div>
                     </div>
-                    <div class="review-stars">
+                    <div class="review-stars" role="img" aria-label="4 out of 5 stars">
                         <i class="fas fa-star" aria-hidden="true"></i>
                         <i class="fas fa-star" aria-hidden="true"></i>
                         <i class="fas fa-star" aria-hidden="true"></i>
@@ -372,8 +372,8 @@
                 <!-- Review 3: Mac F. -->
                 <div class="review-card">
                     <div class="review-user">
-                        <div class="user-avatar" style="background-color: #718096; position: relative; overflow: hidden; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                            <img src="images/customers/mac.jpg" alt="Mac F." style="position: absolute; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" onerror="this.style.display='none'">
+                        <div class="user-avatar" aria-hidden="true" style="background-color: #718096; position: relative; overflow: hidden; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <img src="images/customers/mac.jpg" alt="" style="position: absolute; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" onerror="this.style.display='none'">
                             <span class="avatar-placeholder" style="font-weight: 700; color: #fff;">MF</span>
                         </div>
                         <div class="user-meta">
@@ -381,7 +381,7 @@
                             <span class="user-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Local Guide</span>
                         </div>
                     </div>
-                    <div class="review-stars">
+                    <div class="review-stars" role="img" aria-label="5 out of 5 stars">
                         <i class="fas fa-star" aria-hidden="true"></i>
                         <i class="fas fa-star" aria-hidden="true"></i>
                         <i class="fas fa-star" aria-hidden="true"></i>
@@ -405,7 +405,7 @@
                     <div class="info-item" role="listitem">
                         <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                         <p>
-                            <a href="https://maps.google.com/?q=609+1st+St,+Brentwood,+CA+94513" target="_blank" aria-label="Open location in Google Maps (opens in new tab)">
+                            <a href="https://maps.google.com/?q=609+1st+St,+Brentwood,+CA+94513" target="_blank" aria-label="Our Location: 609 1st St, Brentwood, CA 94513. Open in Google Maps (opens in new tab)">
                                 <strong>Our Location</strong><br>609 1st St, Brentwood, CA 94513
                             </a>
                         </p>
@@ -470,7 +470,7 @@
                 <h3 id="cart-modal-title" tabindex="-1">Your Order</h3>
                 <button class="close-cart" id="close-cart" aria-label="Dismiss cart">×</button>
             </div>
-            <div class="cart-items" id="cart-items" aria-label="Items in your cart">
+            <div class="cart-items" id="cart-items" role="list" aria-label="Items in your cart">
                 <!-- Cart items will be added here dynamically -->
             </div>
             <div class="cart-footer">
