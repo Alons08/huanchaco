@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="./styles/main.css">
     <link rel="stylesheet" href="./styles/animations.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-X6YXH9F5ZL"></script>
     <script>
@@ -59,6 +59,146 @@
         </div>
     </section>
 
+    <!-- Customer Favorites Section -->
+    <section class="favorites" id="favorites" tabindex="-1" aria-labelledby="favorites-title">
+        <div class="container">
+            <h2 class="section-title" id="favorites-title">Customer Favorites</h2>
+            <p class="section-subtitle">Our most popular dishes, loved by our community</p>
+            
+            <div class="favorites-items" role="list" aria-label="Customer favorites">
+                <!-- Card 1: Ceviche de Pescado -->
+                <div class="menu-item" role="listitem">
+                    <div class="item-image">
+                        <img src="./images/menu/ceviche-pescado.jpg" alt="Ceviche de Pescado" loading="lazy" aria-hidden="true">
+                    </div>
+                    <div class="item-info">
+                        <h3>Ceviche de Pescado</h3>
+                        <p class="description">Fresh fish marinated in lime juice with onions, cilantro, corn and sweet potato.</p>
+                        <span class="price" aria-label="Price: $22.92">$ 22.92</span>
+                        <div class="item-actions">
+                            <div class="quantity-control" role="group" aria-label="Quantity for Ceviche de Pescado">
+                                <button class="quantity-btn minus" data-id="66" aria-label="Decrease quantity of Ceviche de Pescado">
+                                    <span aria-hidden="true">-</span>
+                                </button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-id="66" aria-label="Quantity of Ceviche de Pescado">
+                                <button class="quantity-btn plus" data-id="66" aria-label="Increase quantity of Ceviche de Pescado">
+                                    <span aria-hidden="true">+</span>
+                                </button>
+                            </div>
+                            <button class="add-to-cart" data-id="66" aria-label="Add Ceviche de Pescado to cart">
+                                Add to cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Lomo Saltado -->
+                <div class="menu-item" role="listitem">
+                    <div class="item-image">
+                        <img src="./images/menu/lomo-saltado.jpg" alt="Lomo Saltado" loading="lazy" aria-hidden="true">
+                    </div>
+                    <div class="item-info">
+                        <h3>Lomo Saltado</h3>
+                        <p class="description">Traditional Peruvian stir-fried beef with onions, tomatoes, fries and rice.</p>
+                        <span class="price" aria-label="Price: $26.04">$ 26.04</span>
+                        <div class="item-actions">
+                            <div class="quantity-control" role="group" aria-label="Quantity for Lomo Saltado">
+                                <button class="quantity-btn minus" data-id="74" aria-label="Decrease quantity of Lomo Saltado">
+                                    <span aria-hidden="true">-</span>
+                                </button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-id="74" aria-label="Quantity of Lomo Saltado">
+                                <button class="quantity-btn plus" data-id="74" aria-label="Increase quantity of Lomo Saltado">
+                                    <span aria-hidden="true">+</span>
+                                </button>
+                            </div>
+                            <button class="add-to-cart" data-id="74" aria-label="Add Lomo Saltado to cart">
+                                Add to cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Arroz con Mariscos -->
+                <div class="menu-item" role="listitem">
+                    <div class="item-image">
+                        <img src="./images/menu/arroz-con-mariscos.jpg" alt="Arroz con Mariscos" loading="lazy" aria-hidden="true">
+                    </div>
+                    <div class="item-info">
+                        <h3>Arroz con Mariscos</h3>
+                        <p class="description">Peruvian seafood paella served with seasonal shellfish and local spices.</p>
+                        <span class="price" aria-label="Price: $31.25">$ 31.25</span>
+                        <div class="item-actions">
+                            <div class="quantity-control" role="group" aria-label="Quantity for Arroz con Mariscos">
+                                <button class="quantity-btn minus" data-id="1" aria-label="Decrease quantity of Arroz con Mariscos">
+                                    <span aria-hidden="true">-</span>
+                                </button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-id="1" aria-label="Quantity of Arroz con Mariscos">
+                                <button class="quantity-btn plus" data-id="1" aria-label="Increase quantity of Arroz con Mariscos">
+                                    <span aria-hidden="true">+</span>
+                                </button>
+                            </div>
+                            <button class="add-to-cart" data-id="1" aria-label="Add Arroz con Mariscos to cart">
+                                Add to cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Peruvian Anticuchos -->
+                <div class="menu-item" role="listitem">
+                    <div class="item-image">
+                        <img src="./images/menu/anticuchos.jpg" alt="Peruvian Anticuchos" loading="lazy" aria-hidden="true">
+                    </div>
+                    <div class="item-info">
+                        <h3>Peruvian Anticuchos</h3>
+                        <p class="description">Authentic Peruvian-style grilled beef heart skewers served with potatoes and corn.</p>
+                        <span class="price" aria-label="Price: $12.50">$ 12.50</span>
+                        <div class="item-actions">
+                            <div class="quantity-control" role="group" aria-label="Quantity for Peruvian Anticuchos">
+                                <button class="quantity-btn minus" data-id="2" aria-label="Decrease quantity of Peruvian Anticuchos">
+                                    <span aria-hidden="true">-</span>
+                                </button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-id="2" aria-label="Quantity of Peruvian Anticuchos">
+                                <button class="quantity-btn plus" data-id="2" aria-label="Increase quantity of Peruvian Anticuchos">
+                                    <span aria-hidden="true">+</span>
+                                </button>
+                            </div>
+                            <button class="add-to-cart" data-id="2" aria-label="Add Peruvian Anticuchos to cart">
+                                Add to cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Picarones -->
+                <div class="menu-item" role="listitem">
+                    <div class="item-image">
+                        <img src="./images/menu/picarones.jpg" alt="Picarones" loading="lazy" aria-hidden="true">
+                    </div>
+                    <div class="item-info">
+                        <h3>Picarones</h3>
+                        <p class="description">Fresh sweet potato & squash donuts drizzled with homemade syrup.</p>
+                        <span class="price" aria-label="Price: $10.00">$ 10.00</span>
+                        <div class="item-actions">
+                            <div class="quantity-control" role="group" aria-label="Quantity for Picarones">
+                                <button class="quantity-btn minus" data-id="5" aria-label="Decrease quantity of Picarones">
+                                    <span aria-hidden="true">-</span>
+                                </button>
+                                <input type="number" class="quantity-input" value="1" min="1" data-id="5" aria-label="Quantity of Picarones">
+                                <button class="quantity-btn plus" data-id="5" aria-label="Increase quantity of Picarones">
+                                    <span aria-hidden="true">+</span>
+                                </button>
+                            </div>
+                            <button class="add-to-cart" data-id="5" aria-label="Add Picarones to cart">
+                                Add to cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Menu Section -->
     <section class="menu" id="menu" tabindex="-1" aria-labelledby="menu-title">
         <div class="container">
@@ -90,37 +230,135 @@
         </div>
     </section>
 
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews" tabindex="-1" aria-labelledby="reviews-title">
+        <div class="container">
+            <div class="reviews-header">
+                <h2 class="section-title" id="reviews-title">Customer Reviews</h2>
+                <div class="google-rating">
+                    <div class="google-brand">
+                        <i class="fab fa-google" aria-hidden="true" style="color: var(--primary-color);"></i>
+                        <span>Google Reviews</span>
+                    </div>
+                    <div class="rating-stars">
+                        <span class="rating-value">4.8</span>
+                        <div class="stars" aria-label="4.8 out of 5 stars">
+                            <i class="fas fa-star" aria-hidden="true"></i>
+                            <i class="fas fa-star" aria-hidden="true"></i>
+                            <i class="fas fa-star" aria-hidden="true"></i>
+                            <i class="fas fa-star" aria-hidden="true"></i>
+                            <i class="fas fa-star-half-alt" aria-hidden="true"></i>
+                        </div>
+                        <span class="reviews-count">(142 reviews)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="reviews-grid">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div class="review-user">
+                        <div class="user-avatar" style="background-color: #be9f50;">CM</div>
+                        <div class="user-meta">
+                            <h4>Carlos Mendoza</h4>
+                            <span class="user-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Local Guide</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="review-text">"¡La comida es espectacular! El Lomo Saltado tiene ese sabor ahumado perfecto y el ceviche es sumamente fresco. El servicio es excelente, te hacen sentir como en casa. Definitivamente volveremos pronto."</p>
+                    <span class="review-date">Hace 1 semana</span>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div class="review-user">
+                        <div class="user-avatar" style="background-color: #dfcba0; color: #030a16;">SJ</div>
+                        <div class="user-meta">
+                            <h4>Sarah Johnson</h4>
+                            <span class="user-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Verified Reviewer</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="review-text">"Best Peruvian food in Brentwood! The Anticuchos were tender and flavorful, and the Picarones were the perfect ending to our dinner. Outstanding customer service and elegant environment."</p>
+                    <span class="review-date">Hace 2 semanas</span>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div class="review-user">
+                        <div class="user-avatar" style="background-color: #718096;">MD</div>
+                        <div class="user-meta">
+                            <h4>Maria Delgado</h4>
+                            <span class="user-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Local Guide</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="review-text">"Un pedacito de mi querido Perú en California. El Arroz con Mariscos delicioso y abundante, y la chicha morada casera en su punto. Recomiendo reservar con anticipación los fines de semana."</p>
+                    <span class="review-date">Hace un mes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Contact Section -->
     <section class="contact" id="contact" tabindex="-1" aria-labelledby="contact-title">
         <div class="container">
             <h2 class="section-title" id="contact-title">Contact Us</h2>
             <div class="contact-content">
                 <div class="contact-info" role="list" aria-label="Contact information">
+                    <!-- Card 1: Address Map Link -->
                     <div class="info-item" role="listitem">
                         <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                        <p>609 1st street Brentwood California 94513</p>
+                        <p>
+                            <a href="https://maps.google.com/?q=609+1st+St,+Brentwood,+CA+94513" target="_blank" aria-label="Open location in Google Maps (opens in new tab)">
+                                <strong>Our Location</strong><br>609 1st St, Brentwood, CA 94513
+                            </a>
+                        </p>
                     </div>
+                    <!-- Card 2: Click to Call -->
                     <div class="info-item" role="listitem">
                         <i class="fas fa-phone" aria-hidden="true"></i>
-                        <p><a href="tel:+19255051486" aria-label="Call us at +1 925 505 1486">+1 (925) 505-1486</a></p>
+                        <p>
+                            <a href="tel:+19255051486" aria-label="Call us at +1 925 505 1486">
+                                <strong>Call Us</strong><br>+1 (925) 505-1486
+                            </a>
+                        </p>
                     </div>
+                    <!-- Card 3: Click to WhatsApp -->
                     <div class="info-item" role="listitem">
                         <i class="fab fa-whatsapp" aria-hidden="true"></i>
                         <p>
-                            <a href="https://wa.me/19255051486?text=Hello%2C%20I%20want%20more%20information..." target="_blank" aria-label="Send us a message via WhatsApp (opens in new tab)">Send message via WhatsApp</a>
+                            <a href="https://wa.me/19255051486?text=Hello%2C%20I%20want%20more%20information..." target="_blank" aria-label="Send us a message via WhatsApp (opens in new tab)">
+                                <strong>WhatsApp Us</strong><br>Click to send a message
+                            </a>
                         </p>
                     </div>
+                    <!-- Card 4: Unified Opening Hours -->
                     <div class="info-item" role="listitem">
                         <i class="fas fa-clock" aria-hidden="true"></i>
-                        <p>Tuesday to Friday: 11 AM - 8 PM</p>
-                    </div>
-                    <div class="info-item" role="listitem">
-                        <i class="fas fa-clock" aria-hidden="true"></i>
-                        <p>Saturday: 9 AM - 8 PM</p>
-                    </div>
-                    <div class="info-item" role="listitem">
-                        <i class="fas fa-clock" aria-hidden="true"></i>
-                        <p>Sunday: 9 AM - 6 PM</p>
+                        <p>
+                            <strong>Opening Hours</strong><br>
+                            Tue - Fri: 11 AM - 8 PM<br>
+                            Sat: 9 AM - 8 PM | Sun: 9 AM - 6 PM
+                        </p>
                     </div>
                 </div>
                 <div class="contact-map">
@@ -261,6 +499,31 @@
             <div class="form-actions">
                 <button type="button" class="btn btn-cancel" id="cancel-order" aria-label="Cancel and go back to cart">Cancel</button>
                 <button type="button" class="btn btn-primary" id="submit-order" aria-label="Submit order via WhatsApp">Submit Order <i class="fab fa-whatsapp" aria-hidden="true" style="margin-left:8px;"></i></button>
+            </div>
+        </div>
+
+        <!-- Step 3: Confirmation View -->
+        <div class="cart-step" id="cart-step-3">
+            <div class="cart-header">
+                <h3 id="confirm-order-title" tabindex="-1">Order Status</h3>
+                <button class="close-cart" id="close-cart-3" aria-label="Close cart">&times;</button>
+            </div>
+            <div class="confirm-step-content" style="padding: 30px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; flex: 1; justify-content: center; background: var(--bg-card);">
+                <div class="confirm-icon" style="font-size: 3.5rem; color: var(--primary-color); filter: drop-shadow(0 4px 8px rgba(190, 159, 80, 0.3));">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                </div>
+                <h4 style="font-family: var(--font-serif); font-size: 1.3rem; color: var(--text-main); margin: 0;">Opening WhatsApp...</h4>
+                <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; margin: 0;">
+                    We have generated your order. Please complete sending the message in the WhatsApp window that just opened.
+                </p>
+                <div class="confirm-actions" style="display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 15px;">
+                    <button type="button" class="btn btn-primary" id="confirm-order-sent" style="width: 100%; text-transform: none; letter-spacing: 0.5px;" aria-label="Yes, my order was sent. Clear cart.">
+                        Yes, I sent my order
+                    </button>
+                    <button type="button" class="btn btn-cancel" id="confirm-order-retry" style="width: 100%; text-transform: none; letter-spacing: 0.5px;" aria-label="No, keep cart and try again">
+                        No, keep cart and try again
+                    </button>
+                </div>
             </div>
         </div>
     </div>

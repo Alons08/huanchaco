@@ -115,7 +115,11 @@ const cartElements = {
     optionSelect: document.getElementById('protein-option'),
     optionQuantityInput: document.getElementById('option-quantity-input'),
     optionMinusBtn: document.getElementById('option-minus'),
-    optionPlusBtn: document.getElementById('option-plus')
+    optionPlusBtn: document.getElementById('option-plus'),
+    close3: document.getElementById('close-cart-3'),
+    step3: document.getElementById('cart-step-3'),
+    confirmOrderSent: document.getElementById('confirm-order-sent'),
+    confirmOrderRetry: document.getElementById('confirm-order-retry')
 };
 
 // Inicializar carrito
@@ -139,6 +143,19 @@ function initCart() {
     // Mostrar siempre el paso 1 al abrir el carrito
     cartElements.step1.classList.add('active');
     cartElements.step2.classList.remove('active');
+    if (cartElements.step3) cartElements.step3.classList.remove('active');
+
+    // Cargar datos del cliente autocompletados
+    if (cartElements.form) {
+        const storedName = localStorage.getItem('customerName');
+        const storedPhone = localStorage.getItem('customerPhone');
+        if (storedName && cartElements.form['customer-name']) {
+            cartElements.form['customer-name'].value = storedName;
+        }
+        if (storedPhone && cartElements.form['customer-phone']) {
+            cartElements.form['customer-phone'].value = storedPhone;
+        }
+    }
 
     // Configurar tecla Escape para cerrar modales
     document.addEventListener('keydown', function(e) {
@@ -423,6 +440,9 @@ function isSameDate(a, b) {
         if (cartElements.backToCart) cartElements.backToCart.addEventListener('click', backToCart);
         if (cartElements.cancelOrder) cartElements.cancelOrder.addEventListener('click', backToCart);
         if (cartElements.submitOrder) cartElements.submitOrder.addEventListener('click', submitOrder);
+        if (cartElements.close3) cartElements.close3.addEventListener('click', hideCart);
+        if (cartElements.confirmOrderSent) cartElements.confirmOrderSent.addEventListener('click', confirmOrderSentAction);
+        if (cartElements.confirmOrderRetry) cartElements.confirmOrderRetry.addEventListener('click', confirmOrderRetryAction);
 
         document.addEventListener('productAddedToCart', (e) => {
             console.log('Evento productAddedToCart disparado:', e.detail);
@@ -788,6 +808,7 @@ function showCart(e) {
     // Mostrar siempre el paso 1 al abrir el carrito
     cartElements.step1.classList.add('active');
     cartElements.step2.classList.remove('active');
+    if (cartElements.step3) cartElements.step3.classList.remove('active');
 
     // Mover foco al TÍTULO del modal para que el lector anuncie el nombre del diálogo
     const cartTitle = document.getElementById('cart-modal-title');
@@ -1118,17 +1139,41 @@ function submitOrder() {
         message += `\n📝 *Notes:* ${notes}\n`;
     }
 
+    // Guardar contacto para compras futuras
+    localStorage.setItem('customerName', customerName);
+    localStorage.setItem('customerPhone', customerPhone);
+
     message += `\nPlease confirm my order. Thank you!`;
             
     // Abrir WhatsApp 931088900 mio
     const whatsappUrl = `https://wa.me/19255051486?text=${encodeURIComponent(message)}`; /*AQUI EL NUMERO*/
     window.open(whatsappUrl, '_blank');
     
-    hideCart(); //ocultar el carrito
-    showNotification('Order successfully sent via WhatsApp', 'success'); // Notificación en pantalla de éxito
-    clearCart(); // Limpiar carrito
-    resetForm(); // Resetear formulario
+    // Transición a la pantalla de confirmación intermedia (Paso 3)
+    if (cartElements.step2) cartElements.step2.classList.remove('active');
+    if (cartElements.step3) cartElements.step3.classList.add('active');
+
+    const confirmTitle = document.getElementById('confirm-order-title');
+    if (confirmTitle) {
+        confirmTitle.focus({ preventScroll: true });
+    }
  
+}
+
+function confirmOrderSentAction() {
+    clearCart();
+    resetForm();
+    hideCart();
+    showNotification('Order successfully sent via WhatsApp', 'success');
+}
+
+function confirmOrderRetryAction() {
+    if (cartElements.step3) cartElements.step3.classList.remove('active');
+    if (cartElements.step2) cartElements.step2.classList.add('active');
+    const orderTitle = document.getElementById('order-form-title');
+    if (orderTitle) {
+        orderTitle.focus({ preventScroll: true });
+    }
 }
 
 // Resetear formulario
