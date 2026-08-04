@@ -542,6 +542,24 @@ const products = [
         available: true
     },
     {
+        id: 200,
+        name: "Pineapple Juice",
+        category: "drinks",
+        price: 8.00,
+        description: "Fresh passion pineapple juice.",
+        image: "./images/menu/pineapple-juice.jpg",
+        available: true
+    },
+    {
+        id: 201,
+        name: "Strawberry Juice",
+        category: "drinks",
+        price: 7.00,
+        description: "Fresh passion strawberry juice.",
+        image: "./images/menu/strawberry-juice.jpg",
+        available: true
+    },
+    {
         id: 104,
         name: "Strawberry Milk Juice",
         category: "drinks",
@@ -593,6 +611,42 @@ const products = [
         price: 5.00,
         description: "Traditional Peruvian red soda.",
         image: "./images/menu/kola-inglesa.jpg",
+        available: true
+    },
+    {
+        id: 203,
+        name: "Coke",
+        category: "drinks",
+        price: 3.00,
+        description: "Classic Coca-Cola soda.",
+        image: "./images/menu/coke.jpg",
+        available: true
+    },
+    {
+        id: 204,
+        name: "Diet Coke",
+        category: "drinks",
+        price: 3.00,
+        description: "Sugar-free Coca-Cola soda.",
+        image: "./images/menu/coke-diet.jpg",
+        available: true
+    },
+    {
+        id: 205,
+        name: "Sprite",
+        category: "drinks",
+        price: 3.00,
+        description: "Crisp lemon-lime soda.",
+        image: "./images/menu/sprite.jpg",
+        available: true
+    },
+    {
+        id: 206,
+        name: "Dr Pepper",
+        category: "drinks",
+        price: 3.00,
+        description: "Unique blend of 23 flavors soda.",
+        image: "./images/menu/dr-peper.jpg",
         available: true
     },
     {
