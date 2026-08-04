@@ -800,6 +800,9 @@ function showCart(e) {
     if (e) e.preventDefault();
     _cartOpenedFrom = document.activeElement;
 
+    // Siempre refrescar el contenido del carrito al abrir
+    updateCart();
+
     cartElements.modal.classList.add('active');
     cartElements.overlay.classList.add('active');
     cartElements.modal.setAttribute('aria-hidden', 'false');
@@ -842,7 +845,7 @@ function hideCart() {
 // Ir al formulario de checkout
 function goToCheckout() {
     if (cart.length === 0) {
-        showNotification('The cart is empty. Add items to your cart before checkout.', 'info');
+        // Cart is empty - the empty state is already visible inside the cart, just return silently
         return;
     }
 
@@ -875,9 +878,15 @@ function updateCart() {
     cartElements.items.innerHTML = '';
 
     if (cart.length === 0) {
-        const emptyMsg = document.createElement('p');
+        const emptyMsg = document.createElement('div');
         emptyMsg.className = 'empty-cart';
-        emptyMsg.textContent = 'Your cart is empty';
+        emptyMsg.innerHTML = `
+            <div class="empty-cart-icon">
+                <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+            </div>
+            <p class="empty-cart-title">Your cart is empty</p>
+            <p class="empty-cart-subtitle">Browse our menu and add your favorite Peruvian dishes!</p>
+        `;
         cartElements.items.appendChild(emptyMsg);
         if (cartElements.total) cartElements.total.textContent = '$0.00';
         updateCartCount();

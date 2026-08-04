@@ -26,6 +26,40 @@
     <!-- Región de anuncios dinámicos para lectores de pantalla -->
     <div id="aria-live-region" aria-live="polite" aria-atomic="true"></div>
 
+    <!-- Closed Today Modal (shown automatically on Mondays - California time) -->
+    <div id="closed-overlay" class="closed-overlay" aria-hidden="true" role="presentation"></div>
+    <div id="closed-modal" class="closed-modal" role="dialog" aria-modal="true" aria-labelledby="closed-modal-title" aria-hidden="true">
+        <div class="closed-modal-inner">
+            <div class="closed-moon-icon" aria-hidden="true">
+                <i class="fas fa-moon"></i>
+            </div>
+            <span class="closed-badge">Closed Today</span>
+            <h2 class="closed-title" id="closed-modal-title">We're resting today</h2>
+            <p class="closed-subtitle">Monday is our day off. We look forward to seeing you the rest of the week!</p>
+            <div class="closed-schedule" aria-label="Weekly schedule">
+                <div class="closed-schedule-row closed-schedule-today">
+                    <span>Monday</span>
+                    <span class="closed-tag">Closed</span>
+                </div>
+                <div class="closed-schedule-row">
+                    <span>Tuesday – Friday</span>
+                    <span>11:00 AM – 8:00 PM</span>
+                </div>
+                <div class="closed-schedule-row">
+                    <span>Saturday</span>
+                    <span>9:00 AM – 8:00 PM</span>
+                </div>
+                <div class="closed-schedule-row">
+                    <span>Sunday</span>
+                    <span>9:00 AM – 6:00 PM</span>
+                </div>
+            </div>
+            <button id="close-closed-modal" class="closed-dismiss-btn" aria-label="Dismiss and continue browsing">
+                Got it, I'll come back!
+            </button>
+        </div>
+    </div>
+
     <!-- Imported Navbar -->
     <div id="navbar-placeholder"></div>
 
@@ -50,7 +84,7 @@
             <h2 class="section-title" id="about-title">Our Story</h2>
             <div class="about-content">
                 <div class="about-text">
-                    <p>We are a restaurant inspired by the flavors and traditions of Northern Peru. Every dish is made with love and authentic ingredients, bringing you closer to the true taste of Peru. At Huanchaco, we are proud to share our culture and traditions with every guest.</p>
+                    <p>Named after the legendary coastal town in Northern Peru, we bring authentic flavors and family recipes to California. Every dish is crafted with love and traditional ingredients, honoring the bold culinary heritage of our roots. At Huanchaco, food is a celebration of culture, family, and home.</p>
                 </div>
                 <div class="about-image">
                     <img src="./images/restaurant-exterior.jpg" alt="Exterior of Huanchaco Peruvian Food restaurant in Brentwood, California" loading="lazy">
@@ -199,6 +233,40 @@
         </div>
     </section>
 
+    <!-- Instagram Promo Section -->
+    <section class="insta-promo" id="promo" aria-labelledby="promo-title">
+        <div class="insta-promo-bg"></div>
+        <div class="container insta-promo-content">
+            <div class="insta-promo-icon" aria-hidden="true">
+                <i class="fab fa-instagram"></i>
+            </div>
+            <div class="insta-promo-text">
+                <span class="insta-promo-badge">🎉 Special Offer</span>
+                <h2 class="insta-promo-title" id="promo-title">Get a FREE Drink!</h2>
+                <p class="insta-promo-desc">Post a photo of your meal on Instagram, tag us, and show it to your server — we'll treat you to a complimentary beverage!</p>
+                <div class="insta-promo-handle">
+                    <span class="insta-promo-label">Tag us at</span>
+                    <a href="https://www.instagram.com/huanchacoperuvianfood?igsh=NTc4MTIwNjQ2YQ%3D%3D&utm_source=qr"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="insta-handle-link"
+                       aria-label="Visit our Instagram @huanchacoperuvianfood (opens in new tab)">
+                        <i class="fab fa-instagram" aria-hidden="true"></i>
+                        @huanchacoperuvianfood
+                    </a>
+                </div>
+            </div>
+            <a href="https://www.instagram.com/huanchacoperuvianfood?igsh=NTc4MTIwNjQ2YQ%3D%3D&utm_source=qr"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="insta-promo-btn"
+               aria-label="Open our Instagram profile (opens in new tab)">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+                Go to our Instagram
+            </a>
+        </div>
+    </section>
+
     <!-- Menu Section -->
     <section class="menu" id="menu" tabindex="-1" aria-labelledby="menu-title">
         <div class="container">
@@ -237,8 +305,8 @@
                 <h2 class="section-title" id="reviews-title">Customer Reviews</h2>
                 <div class="google-rating">
                     <div class="google-brand">
-                        <i class="fab fa-google" aria-hidden="true" style="color: var(--primary-color);"></i>
-                        <span>Google Reviews</span>
+                        <i class="fab fa-yelp" aria-hidden="true" style="color: #d32323;"></i>
+                        <span>Yelp Reviews</span>
                     </div>
                     <div class="rating-stars">
                         <span class="rating-value">4.8</span>
@@ -255,13 +323,16 @@
             </div>
             
             <div class="reviews-grid">
-                <!-- Review 1 -->
+                <!-- Review 1: Hugo C. -->
                 <div class="review-card">
                     <div class="review-user">
-                        <div class="user-avatar" style="background-color: #be9f50;">CM</div>
+                        <div class="user-avatar" style="background-color: #be9f50; position: relative; overflow: hidden; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <img src="images/customers/hugo.jpg" alt="Hugo C." style="position: absolute; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" onerror="this.style.display='none'">
+                            <span class="avatar-placeholder" style="font-weight: 700; color: #fff;">HC</span>
+                        </div>
                         <div class="user-meta">
-                            <h4>Carlos Mendoza</h4>
-                            <span class="user-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Local Guide</span>
+                            <h4>Hugo C.</h4>
+                            <span class="user-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Elite '26</span>
                         </div>
                     </div>
                     <div class="review-stars">
@@ -271,16 +342,19 @@
                         <i class="fas fa-star" aria-hidden="true"></i>
                         <i class="fas fa-star" aria-hidden="true"></i>
                     </div>
-                    <p class="review-text">"¡La comida es espectacular! El Lomo Saltado tiene ese sabor ahumado perfecto y el ceviche es sumamente fresco. El servicio es excelente, te hacen sentir como en casa. Definitivamente volveremos pronto."</p>
-                    <span class="review-date">Hace 1 semana</span>
+                    <p class="review-text">"This restaurant is conveniently located in downtown Brentwood, it has several tables inside and a few tables outside. I had to try the Lomo Saltado and it was amazing! The plate was overflowing and it was so juicy. The beef was very tender and flavorful. I took home some alfajories to share with my wife. My server was very friendly and told me the owners are from Lima, Peru so they know their stuff. Will be back to try other"</p>
+                    <span class="review-date">Jun 20, 2026</span>
                 </div>
 
-                <!-- Review 2 -->
+                <!-- Review 2: Mario L. -->
                 <div class="review-card">
                     <div class="review-user">
-                        <div class="user-avatar" style="background-color: #dfcba0; color: #030a16;">SJ</div>
+                        <div class="user-avatar" style="background-color: #dfcba0; position: relative; overflow: hidden; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <img src="images/customers/mario.jpg" alt="Mario L." style="position: absolute; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" onerror="this.style.display='none'">
+                            <span class="avatar-placeholder" style="font-weight: 700; color: #030a16;">ML</span>
+                        </div>
                         <div class="user-meta">
-                            <h4>Sarah Johnson</h4>
+                            <h4>Mario L.</h4>
                             <span class="user-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Verified Reviewer</span>
                         </div>
                     </div>
@@ -289,18 +363,21 @@
                         <i class="fas fa-star" aria-hidden="true"></i>
                         <i class="fas fa-star" aria-hidden="true"></i>
                         <i class="fas fa-star" aria-hidden="true"></i>
-                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="far fa-star" aria-hidden="true" style="color: rgba(255,255,255,0.2);"></i>
                     </div>
-                    <p class="review-text">"Best Peruvian food in Brentwood! The Anticuchos were tender and flavorful, and the Picarones were the perfect ending to our dinner. Outstanding customer service and elegant environment."</p>
-                    <span class="review-date">Hace 2 semanas</span>
+                    <p class="review-text">"Came here for the first time, and the lomo saltado was incredible. Everything was delicious, and the portions were generous--I couldn't even finish it in one sitting and had to take the rest home. The lady who served me was very kind, attentive, and made me feel like I was back home. I'll definitely be coming back with my family. I'm excited to try more of the menu, but the lomo saltado definitely did not disappoint. The aji de polleria was excellent too. Highly recommend"</p>
+                    <span class="review-date">Jul 15, 2026</span>
                 </div>
 
-                <!-- Review 3 -->
+                <!-- Review 3: Mac F. -->
                 <div class="review-card">
                     <div class="review-user">
-                        <div class="user-avatar" style="background-color: #718096;">MD</div>
+                        <div class="user-avatar" style="background-color: #718096; position: relative; overflow: hidden; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <img src="images/customers/mac.jpg" alt="Mac F." style="position: absolute; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" onerror="this.style.display='none'">
+                            <span class="avatar-placeholder" style="font-weight: 700; color: #fff;">MF</span>
+                        </div>
                         <div class="user-meta">
-                            <h4>Maria Delgado</h4>
+                            <h4>Mac F.</h4>
                             <span class="user-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Local Guide</span>
                         </div>
                     </div>
@@ -311,8 +388,8 @@
                         <i class="fas fa-star" aria-hidden="true"></i>
                         <i class="fas fa-star" aria-hidden="true"></i>
                     </div>
-                    <p class="review-text">"Un pedacito de mi querido Perú en California. El Arroz con Mariscos delicioso y abundante, y la chicha morada casera en su punto. Recomiendo reservar con anticipación los fines de semana."</p>
-                    <span class="review-date">Hace un mes</span>
+                    <p class="review-text">"Great food, service and ambiance! Please support our local restaurants to help small businesses in our community thrive. We will definitely come back and looking forward to try everything in their menu :-)"</p>
+                    <span class="review-date">Jul 28, 2026</span>
                 </div>
             </div>
         </div>

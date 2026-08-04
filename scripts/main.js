@@ -11,6 +11,9 @@ document.addEventListener('DOMContentLoaded', function() {
     if (typeof initCart === 'function') {
         initCart();
     }
+
+    // Mostrar aviso si el restaurante está cerrado hoy (lunes - hora California)
+    checkClosedDay();
 });
 
 function loadFragments() {
@@ -156,3 +159,59 @@ document.addEventListener('click', function(e) {
         }, 300);
     }
 });
+
+// =====================================================
+// AVISO DE RESTAURANTE CERRADO (LUNES - HORA CALIFORNIA)
+// =====================================================
+function checkClosedDay() {
+    // Solo mostrar una vez por sesión
+    if (sessionStorage.getItem('closedModalShown')) return;
+
+    // Detectar el día actual en California (America/Los_Angeles)
+    const formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Los_Angeles',
+        weekday: 'long'
+    });
+    const dayName = formatter.format(new Date());
+
+    // El restaurante está cerrado los lunes
+    if (dayName !== 'Monday') return;
+
+    sessionStorage.setItem('closedModalShown', '1');
+
+    const modal = document.getElementById('closed-modal');
+    const overlay = document.getElementById('closed-overlay');
+    const closeBtn = document.getElementById('close-closed-modal');
+
+    if (!modal || !overlay) return;
+
+    // Mostrar con ligero retraso para que la página termine de cargar
+    setTimeout(() => {
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden', 'false');
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        // Foco al título para accesibilidad
+        const title = document.getElementById('closed-modal-title');
+        if (title) setTimeout(() => title.focus({ preventScroll: true }), 100);
+    }, 600);
+
+    function dismissClosed() {
+        overlay.classList.remove('active');
+        modal.classList.remove('active');
+        overlay.setAttribute('aria-hidden', 'true');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        document.removeEventListener('keydown', handleClosedEsc);
+    }
+
+    function handleClosedEsc(e) {
+        if (e.key === 'Escape') dismissClosed();
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', dismissClosed);
+    overlay.addEventListener('click', dismissClosed);
+    document.addEventListener('keydown', handleClosedEsc);
+}
