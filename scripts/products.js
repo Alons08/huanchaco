@@ -770,19 +770,31 @@ function renderProducts(category = 'all', isInitialLoad = false) {
 
     menuItemsContainer.innerHTML = '';
 
+    // Obtener término de búsqueda
+    const searchInput = document.getElementById('menu-search');
+    const searchQuery = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
     // Si category es 'all', mostrar todos; si no, filtrar
-    const filteredProducts = category === 'all'
+    let filteredProducts = category === 'all'
         ? products
         : products.filter(product => product.category === category);
+
+    // Filtrar adicionalmente por búsqueda si hay texto
+    if (searchQuery) {
+        filteredProducts = filteredProducts.filter(product => 
+            product.name.toLowerCase().includes(searchQuery) || 
+            product.description.toLowerCase().includes(searchQuery)
+        );
+    }
 
     if (filteredProducts.length === 0) {
         menuItemsContainer.innerHTML = `
             <div class="no-products" role="status">
                 <i class="fas fa-utensils" aria-hidden="true"></i>
-                <p>No products available in this category</p>
+                <p>${searchQuery ? 'No products match your search' : 'No products available in this category'}</p>
             </div>
         `;
-        announceToScreenReader('No products available in this category.');
+        announceToScreenReader(searchQuery ? 'No products match your search.' : 'No products available in this category.');
         return;
     }
 
@@ -852,6 +864,9 @@ function announceToScreenReader(message) {
 
 function setupFilters() {
     const filterButtons = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('menu-search');
+    const clearBtn = document.getElementById('clear-search');
+
     filterButtons.forEach(button => {
         button.addEventListener('click', function () {
             filterButtons.forEach(btn => {
@@ -860,6 +875,15 @@ function setupFilters() {
             });
             this.classList.add('active');
             this.setAttribute('aria-pressed', 'true');
+
+            // Limpiar la barra de búsqueda al cambiar de categoría
+            if (searchInput) {
+                searchInput.value = '';
+            }
+            if (clearBtn) {
+                clearBtn.style.display = 'none';
+            }
+
             renderProducts(this.dataset.category);
 
             // En vista móvil, hacer scroll hasta los productos del menú
@@ -939,6 +963,40 @@ function setupProductEvents() {
     });
 }
 
+function setupSearch() {
+    const searchInput = document.getElementById('menu-search');
+    const clearBtn = document.getElementById('clear-search');
+
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const query = this.value.trim();
+            
+            // Mostrar u ocultar botón de limpiar
+            if (clearBtn) {
+                clearBtn.style.display = query ? 'flex' : 'none';
+            }
+
+            // Filtrar productos
+            const activeFilter = document.querySelector('.filter-btn.active');
+            const category = activeFilter ? activeFilter.dataset.category : 'all';
+            renderProducts(category);
+        });
+    }
+
+    if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function() {
+            searchInput.value = '';
+            clearBtn.style.display = 'none';
+            searchInput.focus();
+
+            // Renderizar productos con la búsqueda limpia
+            const activeFilter = document.querySelector('.filter-btn.active');
+            const category = activeFilter ? activeFilter.dataset.category : 'all';
+            renderProducts(category);
+        });
+    }
+}
+
 function initProducts() {
     renderProducts('all', true);
     const filterButtons = document.querySelectorAll('.filter-btn');
@@ -951,6 +1009,7 @@ function initProducts() {
     });
 
     setupFilters();
+    setupSearch();
     setupProductEvents();
 }
 

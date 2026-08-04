@@ -23,6 +23,7 @@ function loadFragments() {
         .then(data => {
             document.getElementById('navbar-placeholder').innerHTML = data;
             initNavbar();
+            adjustAnchorLinks();
         })
         .catch(error => console.error('Error loading navbar:', error));
     
@@ -31,8 +32,31 @@ function loadFragments() {
         .then(response => response.text())
         .then(data => {
             document.getElementById('footer-placeholder').innerHTML = data;
+            adjustAnchorLinks();
         })
         .catch(error => console.error('Error loading footer:', error));
+}
+
+// Ajusta los enlaces de ancla locales para que apunten a index.html cuando se está en una subpágina
+function adjustAnchorLinks() {
+    const isHomePage = window.location.pathname.endsWith('index.html') || 
+                       window.location.pathname.endsWith('/') || 
+                       window.location.pathname === '';
+                       
+    if (!isHomePage) {
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            const href = link.getAttribute('href');
+            // Ignorar los enlaces que abren modales de carrito o reserva y los skip-links
+            if (href && href.startsWith('#') && 
+                !href.startsWith('#cart') && 
+                !href.startsWith('#reservation') && 
+                !href.startsWith('#option') &&
+                href !== '#main-content' &&
+                href !== '#main-privacy') {
+                link.setAttribute('href', 'index.html' + href);
+            }
+        });
+    }
 }
 
 function initNavbar() {

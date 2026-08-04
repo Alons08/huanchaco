@@ -272,6 +272,15 @@
         <div class="container">
             <h2 class="section-title" id="menu-title">Our Menu</h2>
             <p class="section-subtitle">Delicious dishes prepared with fresh ingredients</p>
+
+            <!-- Search Bar -->
+            <div class="menu-search-wrapper">
+                <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                <input type="text" id="menu-search" placeholder="Search for dishes, desserts, drinks..." aria-label="Search the menu">
+                <button type="button" id="clear-search" class="clear-search-btn" aria-label="Clear search text" style="display: none;">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
             
             <div class="menu-filters" role="toolbar" aria-label="Filter menu by category">
                 <button class="filter-btn" data-category="all" aria-pressed="true">All</button>
