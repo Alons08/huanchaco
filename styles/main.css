@@ -779,6 +779,15 @@ body {
     max-width: 520px;
 }
 
+.insta-promo-terms {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 6px 0 0 0;
+    font-style: italic;
+    line-height: 1.4;
+    max-width: 520px;
+}
+
 .insta-promo-handle {
     display: flex;
     align-items: center;
