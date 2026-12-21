@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://huanchaco.alocode.lat/sitemap.xml
