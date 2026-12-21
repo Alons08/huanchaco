@@ -869,7 +869,7 @@ function renderProducts(category = 'all', isInitialLoad = false) {
         productElement.innerHTML = `
             <div class="item-image">
                 <img src="${product.image}" alt="${product.name}" loading="lazy" aria-hidden="true">
-                ${!product.available ? `<span class="sold-out" aria-label="Sold out">Agotado</span>` : ''}
+                ${!product.available ? `<span class="sold-out" aria-label="Sold out">Sold Out</span>` : ''}
             </div>
             <div class="item-info">
                 <h3>${product.name}</h3>

@@ -908,7 +908,7 @@ function updateCart() {
         cartItem.innerHTML = `
             <div class="cart-item-info">
                 <h4>${item.product.name}</h4>
-                <p>$${item.product.price.toFixed(2)} c/u</p>
+                <p>$${item.product.price.toFixed(2)} each</p>
             </div>
             <div class="cart-item-actions">
                 <div class="quantity-control" role="group" aria-label="Quantity for ${item.product.name}">
